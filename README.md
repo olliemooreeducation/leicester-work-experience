@@ -14,11 +14,23 @@ Start at `index.html`, the hub page that links to everything.
 | `risk-check.html` | Tuesday 10:40 | Risk Check for Slide 5 (staff can show model answers) |
 | `checklist.html` | Wednesday morning | Deck checklist, 4-minute rehearsal timer, feedback card |
 | `run-sheet.html` | Wednesday (staff) | Timings, pitch timer, running order, scripts, what-ifs |
+| `printables/Leicester_Printables.pdf` | Print before Monday | Team cards, employer question cards, timekeeper cards |
 
 ## Before each week
 
 - **Running order:** edit the `RUNNING_ORDER` list near the bottom of `run-sheet.html` on Monday evening (team numbers and departments). Staff can also type into the table on the page; that is saved on their laptop only.
 - **Saved work:** everything students type is saved in their own browser on that laptop. Nothing is sent anywhere.
+
+## Canva
+
+| Design | Link |
+| --- | --- |
+| Monday deck | https://canva.link/ydzk4gt36klgyc9 |
+| Tuesday deck | https://canva.link/15i9kw907ce4yls |
+| Wednesday deck | https://canva.link/d6t5njo5o8q0mi9 |
+| Student template, L2 | https://canva.link/p6c5i462nzj7vpv |
+| Student template, L3 | https://canva.link/9ubvd95384aawuk |
+| Worked example (Meridian Leisure Centre) | https://canva.link/980gecwkgt9latp |
 
 ## Turning on GitHub Pages
 
