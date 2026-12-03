@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreateAI scenarios · TechFirst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0 0 26px}
+.step{background:var(--p);color:#fff;border-radius:16px;padding:16px 18px}
+.step b{display:block;font-size:26px;color:var(--c);line-height:1}
+.step h3{color:#fff;margin:6px 0 4px}
+.step p{margin:0;color:var(--ice);font-size:15px}
+.scn h3{font-size:20px}
+.moves{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.moves span{background:var(--soft);color:var(--p);font-weight:700;font-size:14px;border-radius:8px;padding:4px 10px}
+.qs{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.qs li{margin-bottom:4px}
+.hint{font-size:15px;color:var(--sub);margin:8px 0 0}
+.stretch{background:var(--tsoft);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+</style>
+</head>
+<body data-page="createai">
+<main>
+  <p class="kicker">Monday morning</p>
+  <h1>AI at work, in miniature</h1>
+  <p class="lead">Pick one scenario. Train your micro:bit to spot the movements, then plan how it would really be used at work. This is the whole week in 80 minutes.</p>
+
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Problem</h3><p>Write one sentence: what goes wrong, and who it affects. 10 minutes.</p></div>
+    <div class="step"><b>2</b><h3>Train</h3><p>Open <a href="https://createai.microbit.org" style="color:#fff">createai.microbit.org</a>. Record samples of each movement, train, test. 35 minutes.</p></div>
+    <div class="step"><b>3</b><h3>Plan</h3><p>Answer the three questions on your card. 15 minutes.</p></div>
+    <div class="step"><b>4</b><h3>Show</h3><p>Your team picks one model to demo. 2 minutes each.</p></div>
+  </div>
+
+  <div class="seg" data-level role="group" aria-label="Level"><button data-l="l2">Level 2</button><button data-l="l3">Level 3</button></div>
+  <p class="note"><strong>Tip:</strong> record at least 10 samples of each movement, done slightly differently each time. If the model gets confused, record better samples, not more of the same.</p>
+
+  <div class="grid" id="cards"></div>
+</main>
+<script src="assets/common.js"></script>
+<script>
+{
+const S = [
+ {t:'Lone worker: call for help', w:'Welcomm · lone-worker safety', p:'A worker alone on a site or late shift gets hurt or threatened and can’t reach their phone.', m:['Normal work','Help signal (shake hard)','Still'], hint:'A false alarm wastes time. A missed alarm could be serious.', s:'Add a third class for a fall. Can your model tell a fall from someone sitting down quickly?'},
+ {t:'Site worker fall', w:'Galliford Try · building sites', p:'Someone falls on a building site and nobody sees it happen.', m:['Walking','Fall','Sitting down'], hint:'How long should it wait before raising the alarm?', s:'Test it with three different people. Does it work equally well for everyone?'},
+ {t:'Safe lifting', w:'Any warehouse or site', p:'Workers lift heavy boxes badly and hurt their backs over time.', m:['Good lift (bend knees)','Bad lift (bend back)'], hint:'Should it warn the worker, the manager, or both?', s:'Add a class for twisting while lifting. What does the model confuse?'},
+ {t:'Hands-free alarm acknowledge', w:'Verdemobil Biogaz · plant operations', p:'An engineer wearing thick gloves needs to acknowledge an alarm without touching a screen.', m:['Wave (acknowledge)','Double tap (call for help)','Still'], hint:'What if someone waves by accident?', s:'Design a gesture that’s hard to do by accident, and prove it with tests.'},
+ {t:'Harsh braking', w:'Welcomm · vehicle tracking', p:'Drivers brake too hard, which wears out vehicles and can mean they’re driving dangerously.', m:['Smooth stop','Harsh stop','Turning'], hint:'Put the micro:bit in a box or toy car and push it along a table.', s:'Who should see this data: the driver, the manager, or the insurer? Why?'},
+ {t:'Power tool vibration', w:'Galliford Try · health and safety', p:'Using vibrating tools for too long can damage workers’ hands over time.', m:['Using the tool (vibrate)','Resting','Walking'], hint:'Shake the micro:bit fast and steadily to act as a tool.', s:'Could the model count minutes of tool use per day? What would it need?'},
+ {t:'Pump about to fail', w:'Galliford Try · water / Verdemobil · plant', p:'A pump starts to wobble before it breaks, but nobody notices until it stops.', m:['Normal running (smooth)','Wobbling','Off'], hint:'Hold the micro:bit and move it in smooth circles, then wobbly ones.', s:'What would it cost if the model missed a wobble? What if it raised too many false alarms?'},
+ {t:'Meeting room control', w:'Welcomm / any IT team', p:'People waste meeting time fiddling with screens and remotes.', m:['Swipe left','Swipe right','Still'], hint:'Should anyone be able to control the screen, or only the presenter?', s:'Add a gesture to lock the controls. How would you stop someone else taking over?'},
+ {t:'Security patrol check', w:'Galliford Try · fire and security', p:'Security guards should check every part of a site, but it’s hard to prove a patrol happened.', m:['Walking','Checkpoint tap','Standing still'], hint:'Is tracking a worker’s movements fair? Who decides?', s:'How could someone fake a patrol? How would you spot it?'},
+ {t:'Parcel handled roughly', w:'Any delivery or supply chain', p:'Fragile parts arrive broken, and nobody knows where the damage happened.', m:['Carried gently','Dropped','Thrown'], hint:'Hold it like a parcel and move it around.', s:'If the parcel data went to the customer, what could go wrong?'}
+];
+const Q = ['What happens when the model spots the movement?','What should a person still check?','Who could misuse this, and how?'];
+document.getElementById('cards').innerHTML = S.map((c,i) => `<article class="card scn">
+  <span class="tag">${i+1}</span><span class="tag grey">${c.w}</span>
+  <h3>${c.t}</h3>
+  <p><strong>The problem:</strong> ${c.p}</p>
+  <p style="margin:8px 0 0"><strong>Train these movements:</strong></p>
+  <div class="moves">${c.m.map(x => `<span>${x}</span>`).join('')}</div>
+  <p style="margin:0"><strong>Plan: answer these</strong></p>
+  <ol class="qs">${Q.map(q => `<li>${q}</li>`).join('')}</ol>
+  <p class="hint">Think about: ${c.hint}</p>
+  <div class="stretch l3only"><strong>Level 3 challenge:</strong> ${c.s}</div>
+</article>`).join('');
+TF.levels();
+}
+</script>
+</body>
+</html>

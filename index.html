@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Experience Week · TechFirst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{background:var(--p);color:#fff;border-radius:20px;padding:clamp(22px,4vw,40px);margin:0 0 28px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{color:#fff}.hero .lead{color:var(--ice);margin:0}
+.slides{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.slides li{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-weight:500}
+.slides b{color:var(--c);margin-right:8px}
+.day{margin-top:30px}
+.day h2{margin:0 0 4px}
+.day .when{color:var(--sub);margin:0 0 14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="hub">
+<main>
+  <section class="hero">
+    <div>
+      <p class="kicker" style="color:var(--c)">Work Experience Week</p>
+      <h1>Spot a problem. Pitch an AI idea. Keep it safe.</h1>
+      <p class="lead">In three days your team picks a department at a real employer, chooses a problem AI could help with, and pitches it to Galliford Try, Verdemobil Biogaz and Welcomm on Wednesday afternoon.</p>
+    </div>
+    <ol class="slides" aria-label="The five slides you will pitch">
+      <li><b>1</b>Meet the department</li>
+      <li><b>2</b>The problem</li>
+      <li><b>3</b>Why this one</li>
+      <li><b>4</b>Our AI idea</li>
+      <li><b>5</b>Keeping it safe</li>
+    </ol>
+  </section>
+
+  <section class="day">
+    <h2>Monday · Discover</h2>
+    <p class="when">Train an AI model, meet the employers, vote on your problem.</p>
+    <div class="grid">
+      <a class="card" href="createai.html"><span class="tag">Morning</span><h3>CreateAI scenario cards</h3><p>Pick a workplace problem, train a micro:bit model to spot it, then plan how it would be used.</p><span class="go">Open the cards →</span></a>
+      <a class="card" href="explorer.html"><span class="tag">Afternoon</span><h3>Meet the Employers and AI Budget</h3><p>Explore the three companies, choose your department, then vote in secret on the problem you'll pitch.</p><span class="go">Open the explorer →</span></a>
+    </div>
+  </section>
+
+  <section class="day">
+    <h2>Tuesday · Build</h2>
+    <p class="when">Build your five slides, then check how you'd keep your idea safe.</p>
+    <div class="grid">
+      <a class="card" href="slide-helper.html"><span class="tag">All morning</span><h3>Slide helper</h3><p>What goes on each slide, the questions to answer, and sentence starters.</p><span class="go">Open the helper →</span></a>
+      <a class="card" href="copilot.html"><span class="tag">All morning</span><h3>Copilot prompt cards</h3><p>Starter prompts for every slide, and the rules for using Copilot safely.</p><span class="go">Open the prompts →</span></a>
+      <a class="card" href="risk-check.html"><span class="tag">10:40</span><h3>Risk Check</h3><p>Judge real workplace AI ideas on three questions, then test your own. This becomes Slide 5.</p><span class="go">Open the Risk Check →</span></a>
+    </div>
+  </section>
+
+  <section class="day">
+    <h2>Wednesday · Polish and pitch</h2>
+    <p class="when">Check your deck, rehearse twice, then pitch to the employers.</p>
+    <div class="grid">
+      <a class="card" href="checklist.html"><span class="tag">Morning</span><h3>Deck checklist and feedback card</h3><p>Tick off every slide, time your rehearsal, and give another team useful feedback.</p><span class="go">Open the checklist →</span></a>
+      <a class="card" href="run-sheet.html"><span class="tag p">For staff</span><h3>Wednesday run sheet</h3><p>Timings, big timers, the running order, scripts and what to do if something goes wrong.</p><span class="go">Open the run sheet →</span></a>
+    </div>
+  </section>
+</main>
+<script src="assets/common.js"></script>
+</body>
+</html>

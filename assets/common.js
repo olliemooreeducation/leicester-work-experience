@@ -1,0 +1,72 @@
+/* Shared header, footer and helpers for every page.
+   Each page sets <body data-page="..."> so the right nav item is highlighted. */
+(function () {
+  var NAV = [
+    ['index.html', 'All resources', 'hub'],
+    ['explorer.html', 'Employers', 'explorer'],
+    ['createai.html', 'CreateAI', 'createai'],
+    ['copilot.html', 'Copilot', 'copilot'],
+    ['slide-helper.html', 'Slide helper', 'helper'],
+    ['risk-check.html', 'Risk Check', 'risk'],
+    ['checklist.html', 'Checklist', 'checklist']
+  ];
+  var page = document.body.getAttribute('data-page') || '';
+
+  var top = document.createElement('header');
+  top.className = 'top';
+  top.innerHTML = '<div class="in"><a href="index.html" aria-label="All resources"><img class="logo" src="assets/techfirst-colour2.png" alt="TechFirst. Funded by UK Government"></a>' +
+    '<nav aria-label="Pages">' + NAV.map(function (n) {
+      return '<a class="pill' + (n[2] === page ? ' on' : '') + '" href="' + n[0] + '">' + n[1] + '</a>';
+    }).join('') + '</nav></div>';
+  document.body.insertBefore(top, document.body.firstChild);
+
+  var foot = document.createElement('footer');
+  foot.className = 'foot';
+  foot.innerHTML = '<div class="in"><span>TechFirst AI Apprenticeship Pathway · Work Experience Week</span>' +
+    '<span class="logos"><img src="assets/in4-purple.svg" alt="IN4 Group"><img src="assets/mega-colour.png" alt="MEGA"></span></div>';
+  document.body.appendChild(foot);
+})();
+
+window.TF = {
+  load: function (key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  },
+  save: function (key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  },
+  esc: function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  },
+  copy: function (text, btn) {
+    var done = function () {
+      var old = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = old; }, 1600);
+    };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } catch (e) { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta);
+    }
+  },
+  /* L2 / L3 switch: any .seg[data-level] toggles class lvl-l3 on <body>, remembered per device */
+  levels: function () {
+    var segs = document.querySelectorAll('.seg[data-level]');
+    var lvl = TF.load('tf-level', 'l2');
+    function apply() {
+      document.body.classList.toggle('lvl-l3', lvl === 'l3');
+      segs.forEach(function (s) {
+        s.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === lvl); });
+      });
+    }
+    segs.forEach(function (s) {
+      s.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        lvl = b.dataset.l; TF.save('tf-level', lvl); apply();
+      });
+    });
+    apply();
+  }
+};

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the Employers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: friendly, plain, confident; written for L2/L3 students, readability before decoration
+IDEA: a careers-fair stand guide: three employer stands, then a token-voting sheet
+PICTURE: big colour-coded company cards, then a live token tray that empties as you vote
+COLOUR and TYPE: TechFirst deep purple field, teal support, cyan accent; Roboto, four sizes
+LAYOUT: one column of big tap targets; tabs for Explore and AI Budget; stacks on phones
+*/
+:root{color-scheme:light dark;
+--p:#4E259E;--p2:#7147DC;--t:#0C6382;--c:#5ED1DD;--ice:#9EEEF2;
+--bg:light-dark(#F5F6F8,#141318);--card:light-dark(#FFFFFF,#1f1d26);--ink:light-dark(#18191C,#F2F1F6);
+--sub:light-dark(#64666D,#B4B2BE);--line:light-dark(#E5E5E5,#33303d);--head:light-dark(#4E259E,#B9A3F5);
+--soft:light-dark(#EFEAFB,#2a2340);--tsoft:light-dark(#E3F5F8,#14303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.top{background:var(--p);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:1000px;margin:0 auto;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:.2px}.brand b{color:var(--c);margin-right:6px}
+.tabs{display:flex;gap:6px}
+.tab{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:500}
+.tab[aria-current=page]{background:#fff;color:var(--p);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;color:var(--head);text-wrap:balance;font-weight:900}
+h2{font-size:24px;line-height:1.2;margin:0 0 8px;color:var(--head)}
+.lead{font-size:19px;color:var(--sub);max-width:62ch;margin:0 0 22px}
+.note{background:var(--card);border-left:5px solid var(--t);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--sub);margin:0 0 26px;max-width:70ch}
+.note strong{color:var(--ink)}
+.back{background:none;border:0;color:var(--t);font-weight:700;padding:10px 0;min-height:44px;margin-bottom:8px}
+:root[data-theme=dark] .back{color:var(--c)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .back{color:var(--c)}}
+.orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.org{display:flex;flex-direction:column;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:0;overflow:hidden;transition:transform .15s,border-color .15s}
+.org:hover{transform:translateY(-3px);border-color:var(--c)}
+.org .art{height:120px;display:flex;align-items:flex-end;padding:16px}
+.org .art svg{width:76px;height:76px}
+.org .tx{padding:16px 18px 20px}
+.org .nm{font-size:22px;font-weight:900;color:var(--head);line-height:1.15}
+.org .tg{color:var(--sub);font-size:15px;margin-top:4px}
+.org .go{margin-top:12px;font-weight:700;color:var(--t)}
+.glance{background:var(--tsoft);border:2px solid var(--t);border-radius:16px;padding:18px 20px;margin:4px 0 28px}
+.glance h3{margin:0 0 6px;font-size:15px;color:var(--t)}
+:root[data-theme=dark] .glance h3{color:var(--c)}
+.glance p{margin:0;max-width:75ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fact{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.dept{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:18px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.dept:hover{border-color:var(--p2)}
+.dept .dn{font-weight:700;color:var(--head);font-size:18px;line-height:1.25}
+.dept .ds{font-size:15px;color:var(--sub)}
+.dept .seen{font-size:13px;font-weight:700;color:var(--t);margin-top:auto}
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.box h3{margin:0 0 6px;font-size:17px;color:var(--head)}
+.box p{margin:0}
+.box.warn{background:var(--soft);border-color:transparent}
+.tagi{display:inline-block;font-size:13px;font-weight:700;color:var(--sub);background:var(--card);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.pick{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px 18px;min-height:56px;font-weight:700;text-align:left}
+.pick:hover{border-color:var(--p2)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:14px;font-weight:700}
+.steps span{padding:6px 12px;border-radius:999px;background:var(--card);color:var(--sub)}
+.steps span.on{background:var(--p);color:#fff}
+.tray{position:sticky;top:68px;z-index:3;background:var(--p);color:#fff;border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 20px}
+.coins{display:flex;gap:8px}
+.coin{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .2s,opacity .2s}
+.coin.used{opacity:.22;transform:scale(.8)}
+.tray .lbl{font-weight:700;font-size:18px}
+.tray .hint{font-size:14px;opacity:.85}
+.grp{margin:0 0 22px}
+.grp h3{font-size:18px;margin:0 0 10px;color:var(--head);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mine{font-size:12px;font-weight:700;background:var(--c);color:#18191C;border-radius:999px;padding:3px 10px}
+.opp{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;width:100%;text-align:left;color:var(--ink)}
+.opp .slot{flex:none;width:40px;height:40px;border-radius:50%;border:3px dashed var(--line);transition:background .2s,border-color .2s}
+.opp[aria-pressed=true]{border-color:var(--p2);background:var(--soft)}
+.opp[aria-pressed=true] .slot{background:var(--c);border:3px solid var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.opp:disabled{opacity:.55;cursor:not-allowed}
+.btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:14px 22px;min-height:48px;font-weight:700}
+.btn:hover{background:var(--p2)}
+.btn.ghost{background:transparent;color:var(--head);border:2px solid currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.result{background:var(--card);border:2px solid var(--p);border-radius:18px;padding:20px 22px;margin:8px 0 22px}
+.result ol{margin:6px 0 0;padding-left:22px}.result li{margin-bottom:6px}
+label{display:block;font-weight:700;margin:16px 0 4px}
+label small{display:block;font-weight:400;color:var(--sub);font-size:15px}
+textarea{width:100%;min-height:90px;font:16px/1.5 Roboto,Arial,sans-serif;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
+.toast{font-weight:700;color:var(--t)}
+.confirm{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:12px}
+.foot{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;color:var(--sub);font-size:14px;padding:18px max(4vw,16px) 30px;border-top:1px solid var(--line)}.foot .logos{display:flex;gap:20px;align-items:center}.foot img{height:32px;width:auto;background:#fff;border-radius:6px;padding:3px}
+@media(max-width:600px){.tray{top:110px}.org .art{height:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="index.html" aria-label="All resources"><img src="assets/techfirst-colour2.png" alt="TechFirst. Funded by UK Government" style="height:38px;width:auto;display:block"></a>
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">All resources</a>
+    <button class="tab" id="tabExplore">1 · Explore</button>
+    <button class="tab" id="tabBudget">2 · AI Budget</button>
+  </nav>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<footer class="foot"><span>TechFirst AI Apprenticeship Pathway · Work Experience Week</span><span class="logos"><img src="assets/in4-purple.svg" alt="IN4 Group"><img src="assets/mega-colour.png" alt="MEGA"></span></footer>
+<script>
+{
+const ICON = {
+ build:'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="60" width="64" height="8" rx="2" fill="#fff" opacity=".9"/><rect x="18" y="30" width="22" height="30" fill="#fff"/><rect x="22" y="35" width="5" height="6" fill="#4E259E"/><rect x="31" y="35" width="5" height="6" fill="#4E259E"/><rect x="22" y="46" width="5" height="6" fill="#4E259E"/><rect x="31" y="46" width="5" height="6" fill="#4E259E"/><rect x="52" y="14" width="4" height="46" fill="#5ED1DD"/><rect x="30" y="12" width="40" height="4" fill="#5ED1DD"/><line x1="64" y1="16" x2="64" y2="30" stroke="#fff" stroke-width="2"/><rect x="60" y="30" width="8" height="6" fill="#fff"/></svg>',
+ gas:'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="60" width="64" height="8" rx="2" fill="#fff" opacity=".9"/><path d="M14 60V40a12 12 0 0 1 24 0v20z" fill="#fff"/><rect x="44" y="30" width="22" height="30" rx="3" fill="#9EEEF2"/><rect x="48" y="36" width="14" height="4" fill="#0C6382"/><rect x="48" y="44" width="14" height="4" fill="#0C6382"/><path d="M38 48h6" stroke="#fff" stroke-width="4"/><path d="M55 26c-6-6 2-10 0-16 6 4 8 10 0 16z" fill="#5ED1DD"/></svg>',
+ comms:'<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="60" width="64" height="8" rx="2" fill="#fff" opacity=".9"/><rect x="26" y="24" width="20" height="36" rx="4" fill="#fff"/><rect x="29" y="29" width="14" height="22" fill="#7147DC"/><path d="M52 30a14 14 0 0 1 0 20M58 24a22 22 0 0 1 0 32" stroke="#5ED1DD" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 30a14 14 0 0 0 0 20" stroke="#5ED1DD" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+};
+
+const ORGS = [
+{id:'gt',name:'Galliford Try',tag:'Construction · schools, hospitals, roads and water',icon:'build',bg:'#4E259E',
+ glance:'Galliford Try is one of the UK’s leading construction companies, listed on the FTSE 250 and employing around 4,300 people across the country. Its roots go back more than 100 years: Galliford began as a steamroller hire business in Wolvey, Warwickshire, just over the border from Leicestershire. Today it builds and refurbishes schools, hospitals, defence and justice buildings, and looks after major roads and the water and wastewater systems the country depends on. It also runs facilities management, fire and security, and digital infrastructure businesses.',
+ facts:['FTSE 250 company','About 4,300 employees','Roots over 100 years old','Works across the UK'],
+ depts:[
+ {n:'Building Projects',s:'Schools, hospitals and public buildings, from plan to handover.',
+  what:'Builds and refurbishes schools, hospitals, prisons and defence buildings, from the first plan to handing over the keys.',
+  who:'Public-sector clients such as councils and the NHS, and the pupils, patients and staff who will use the buildings every day.',
+  day:'Site meetings, checking progress against the plan, ordering materials, and keeping dozens of subcontractors working in the right order.',
+  tools:'Project planning software, shared 3D building models (BIM), tablets on site, site cameras and Microsoft 365.',
+  wrong:'A delay in one trade can knock on to everyone after it. Weekly progress reports take hours to pull together from photos, notes and emails.',
+  opps:['Writing weekly progress reports means pulling together photos, site diaries and emails by hand.','A small delay with one subcontractor isn’t spotted until it’s already holding up the next trade.','Finding one detail in a building specification means scrolling through hundreds of pages.','Snagging lists of small defects at handover are written up by hand from walk-round notes and photos.','Clients email the same questions about progress and changes, and each reply takes time to put together.']},
+ {n:'Highways & Water',s:'Major roads, plus the pipes and works that keep water flowing.',
+  what:'Builds and maintains major roads, and the pipes, pumping stations and treatment works that keep clean water flowing and wastewater treated.',
+  who:'Road authorities and water companies, and millions of drivers and households who only notice when something goes wrong.',
+  day:'Planning work around traffic and live water networks, inspecting equipment, and coordinating crews across long, spread-out sites.',
+  tools:'Digital maps of assets (GIS), drones and survey kit, sensors on pumps and pipes, and scheduling systems.',
+  wrong:'Sites can stretch for miles, so it’s hard to see everything at once. A worn part might only be noticed once it fails.',
+  opps:['Drone and site photos are checked by eye, so a small crack or defect can be missed.','Sensor readings from pumps and pipes are only looked at once something has already gone wrong.','Planning road closures around traffic, weather and other roadworks takes days of back-and-forth.','Records of which pipes and road sections were repaired, and when, are spread across different systems.','Crews arrive at a job to find it needs different equipment from what was planned.']},
+ {n:'Health, Safety & Environment',s:'Keeping every worker safe and protecting the area around each site.',
+  what:'Keeps everyone on site safe, and makes sure projects protect the environment around them.',
+  who:'Every worker and visitor on every site, plus neighbours, wildlife and rivers near the work.',
+  day:'Site inspections, safety briefings, looking into near misses, checking paperwork, and tracking waste and carbon.',
+  tools:'Incident-reporting apps, inspection checklists, site cameras, training records, and waste and carbon trackers.',
+  wrong:'Near-miss reports pile up, so a pattern across several sites can go unnoticed. Safety documents are long, so key points get skimmed.',
+  opps:['Near-miss reports from different sites are read separately, so a repeating pattern isn’t spotted.','Daily safety briefings are written from scratch, even when the risks are the same as yesterday’s.','Checking every worker has the right training cards is done by hand at the site gate.','Checking long risk assessments for a missing step takes hours of careful reading.','Site camera footage is only looked at after an incident, not to spot unsafe moments before one happens.']},
+ {n:'Digital Construction & IT',s:'The tech linking offices and building sites, plus the service desk.',
+  what:'Runs the technology that connects offices and building sites: laptops, networks, 3D building models and the IT service desk.',
+  who:'Colleagues across the UK, many working on temporary sites where the signal can be patchy.',
+  day:'Getting new sites connected, answering service desk tickets, managing devices, and supporting teams who use 3D models.',
+  tools:'IT service desk software, Microsoft 365, device management, BIM platforms, site Wi-Fi and 4G/5G routers.',
+  wrong:'The same questions come in again and again from different sites. A new site can be left waiting for its connection.',
+  opps:['The service desk answers the same “how do I…?” questions from different sites every day.','Finding the latest version of a drawing across lots of project folders takes ages.','New starters on site wait for their laptop, logins and access to be set up one step at a time.','Setting up internet and Wi-Fi for each new site is planned from scratch every time.','A site’s connection problems aren’t noticed until workers start reporting they can’t log in.']}
+ ]},
+{id:'vb',name:'Verdemobil Biogaz',tag:'Green energy · turning waste into renewable gas',icon:'gas',bg:'#0C6382',
+ glance:'Verdemobil Biogaz is a French renewable energy company, set up in 2008 and based in Montaigu-Vendée in western France. When farm waste, food waste and other organic material breaks down, it gives off biogas. Verdemobil designs, builds, maintains and runs the machines that clean that biogas and turn it into useful green products: biomethane for the gas grid, liquefied biomethane (BioLNG), biogenic CO₂ for industry, and hydrogen. It says it is France’s number one producer of biogenic CO₂ from organic waste, and the only French company liquefying biomethane from it. Its sister companies run their own plants and sell renewable gases in France and abroad.',
+ facts:['Founded 2008','Based in France','Design, build, maintain, operate','Biomethane, BioLNG, CO₂, hydrogen'],
+ depts:[
+ {n:'Plant Operations & Maintenance',s:'Keeping biogas units running at farms and waste sites.',
+  what:'Keeps biogas units running smoothly at farms and waste sites, day and night.',
+  who:'Farmers and site owners who make the biogas, and the customers waiting for the gas and CO₂ those units produce.',
+  day:'Checking machine readings, carrying out planned servicing, and sending engineers out when a unit stops or raises an alarm.',
+  tools:'Remote monitoring dashboards, maintenance schedules, sensor data and engineer job apps.',
+  wrong:'Units are spread across many rural sites, so engineers spend a lot of time travelling. Small warning signs can be missed until a unit stops.',
+  opps:['Early warning signs in a unit’s readings aren’t noticed until the machine stops.','Engineers drive to a site before they know which parts they’ll need for the fault.','Servicing happens on a fixed calendar, even when a machine has barely been used.','Handover notes between engineers are quick scribbles, so the next person doesn’t know what was already tried.','Site owners phone to ask how their unit is running, and someone has to look up the answer each time.']},
+ {n:'Engineering & Fabrication',s:'Designing and building the units in the company’s own workshops.',
+  what:'Designs and builds the units that clean, liquefy and capture renewable gas.',
+  who:'Biogas plant owners who need a unit sized and set up for their particular site.',
+  day:'Designing units, testing new ideas, then building and checking equipment before it’s delivered.',
+  tools:'CAD design software, test rigs, parts lists and quality checklists.',
+  wrong:'Every site is different, so designs are often adjusted by hand. Lessons from one project don’t always reach the next.',
+  opps:['Every new site has its unit sized by hand, even when a similar site has been done before.','A fix found on one project is hard to find when the same problem comes up on another.','Quality checks on finished units use paper checklists that are hard to search later.','Ordering parts for each new build means checking stock and supplier lists by hand.','Writing the manual for each unit takes days, even though most of it repeats earlier manuals.']},
+ {n:'Energy Sales & Distribution',s:'Selling the green gases and CO₂, and getting them to customers.',
+  what:'Sells the green products (biomethane, BioLNG, biogenic CO₂ and hydrogen) and gets them to customers.',
+  who:'Businesses that need gas, fuel or CO₂, such as transport firms and food and drink makers.',
+  day:'Answering customer enquiries, agreeing prices, planning deliveries and keeping an eye on stock levels.',
+  tools:'Customer records (CRM), stock and delivery tracking, pricing spreadsheets and email.',
+  wrong:'How much gas a site makes depends on its waste supply, so stock is hard to predict. Customers ask the same technical questions again and again.',
+  opps:['Predicting how much gas a site will make next month relies on guesswork and spreadsheets.','Customers ask the same technical questions, and each one is answered from scratch.','Delivery routes are planned by hand, even when orders change at the last minute.','Paperwork showing where each batch of gas came from is pulled together by hand for every customer.','Quotes for new customers take days, because the price depends on lots of changing factors.']},
+ {n:'IT, Data & Remote Monitoring',s:'Connecting every unit so it can be watched from miles away.',
+  what:'Connects every unit to the office so the team can see how each one is running from miles away, and supports staff IT.',
+  who:'Operations engineers, the sales team and managers, and every connected unit out in the field.',
+  day:'Keeping site connections online, storing sensor data, building reports and fixing IT issues.',
+  tools:'Industrial control systems, sensor networks, cloud data storage, dashboards and cyber security tools.',
+  wrong:'Huge amounts of sensor data are collected, but only a little gets looked at. A dropped site connection might not be noticed straight away.',
+  opps:['Thousands of sensor readings are collected every day, but nobody has time to read them all.','A site losing its connection isn’t noticed until someone happens to check the dashboard.','Monthly reports for each site are built by copying numbers into spreadsheets.','Unusual activity on a site’s control system might not be spotted quickly, which is a cyber security risk.','Staff ask IT the same questions about logins and devices, and each one is answered separately.']}
+ ]},
+{id:'wc',name:'Welcomm',tag:'Business communications and technology · Market Harborough',icon:'comms',bg:'#7147DC',
+ glance:'Welcomm Communications is based in Market Harborough, Leicestershire. It began in 1989 as one of the first mobile phone retailers in the Midlands and has grown into a communications and technology partner for businesses across the UK. It looks after business mobiles, phone systems, video calls, IT support, internet connections, cloud services and cyber security, as well as CCTV, vehicle tracking and lone-worker safety. Its customers range from small businesses to schools. It has been named Virgin Media O2’s partner of the year several years running, works with partners including Microsoft, and around half its staff work in support roles. Its sister business is Leversedge Telecom Services.',
+ facts:['Leicestershire based','Since 1989','Customers across the UK','O2 partner of the year'],
+ depts:[
+ {n:'Customer Service & Accounts',s:'Looking after existing customers, their bills and their questions.',
+  what:'Looks after existing customers: answering questions, sorting out bills and making sure they’re happy with their service.',
+  who:'Thousands of businesses across the UK, from small shops to schools.',
+  day:'Answering calls and emails, explaining bills, handling contract renewals and passing faults to the right team.',
+  tools:'Customer records (CRM), billing systems, and phone and email queues.',
+  wrong:'Customers can be passed between teams and have to explain their problem again. Spotting an unhappy customer before they leave is hard.',
+  opps:['A customer gets passed between teams and has to explain their problem all over again.','An unhappy customer isn’t noticed until they decide to leave.','Explaining a confusing bill takes a long call, even though the same questions come up every month.','Calls pile up on Monday mornings, and customers wait on hold while the team catches up.','Notes from past calls are long, so finding what a customer was promised last time takes ages.']},
+ {n:'Technical Service Desk',s:'Fixing phones, internet, Microsoft 365 and laptop problems.',
+  what:'Fixes customers’ tech problems: phones not working, internet down, Microsoft 365 issues and laptops playing up.',
+  who:'Business customers whose staff can’t work until the problem is sorted.',
+  day:'Logging tickets, diagnosing faults remotely, talking customers through fixes and escalating bigger problems.',
+  tools:'A ticketing system, remote support tools, network monitoring and a knowledge base of known fixes.',
+  wrong:'Several customers can report the same fault before anyone spots it’s one bigger outage. Quick fixes still wait in the queue.',
+  opps:['Several customers report the same fault before anyone realises it’s one bigger outage.','Quick fixes, like a password reset, wait in the same queue as serious problems.','The fix for a tricky fault lives in one engineer’s head instead of the knowledge base.','Customers describe the same fault in different words, so tickets end up in the wrong queue.','Engineers write up every fix by hand after the call, which eats into time for the next customer.']},
+ {n:'Sales & Business Development',s:'Finding new customers and matching them with the right tech.',
+  what:'Finds new customers and helps existing ones choose the right mobiles, phone systems and IT services.',
+  who:'Businesses looking to save money or upgrade their technology.',
+  day:'Meeting businesses, working out what they need, writing quotes and comparing deals.',
+  tools:'Customer records (CRM), quoting tools, supplier price lists and video calls.',
+  wrong:'A tailored quote takes a long time to write. It’s hard to know which customers are ready for an upgrade.',
+  opps:['A tailored quote means pulling prices from lots of different suppliers by hand.','Nobody notices a customer’s contract is nearly up until it’s almost too late.','Working out which product suits a new customer takes several calls to gather the details.','Follow-up emails after a sales meeting are written from scratch every time.','Comparing a customer’s current bills with new deals means reading through pages of old invoices.']},
+ {n:'Network & Mobile Provisioning',s:'Setting up new mobiles, lines, broadband and phone systems.',
+  what:'Sets up the services a customer has bought: new mobiles, phone lines, broadband and phone systems.',
+  who:'New and existing customers waiting to get connected.',
+  day:'Ordering lines and SIM cards from networks, configuring phones, booking engineers and tracking every order.',
+  tools:'Network supplier portals, order-tracking systems and device set-up tools.',
+  wrong:'One order can involve several suppliers, so delays are hard to track. Setting up lots of phones one at a time is slow.',
+  opps:['One order depends on several suppliers, so a delay isn’t spotted until the customer chases it.','Setting up 50 new phones for a customer means configuring each one by hand.','Order updates are sent by hand, so some customers hear nothing for days.','Order details are typed into several supplier portals, so one small typo can hold up the whole order.','Engineer visits are booked by phone and email, so rebooking a missed visit takes days.']}
+ ]}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'tf-leics-explorer-v4';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const S = {tab:'explore', org:null, dept:null, seen:saved.seen || [],
+  b:Object.assign({org:null, dept:null, size:5, phase:'discuss', votes:[], cur:[], pitch:null, cs:{p:'',y:'',a:'',s:''}}, saved.b || {}), confirm:false, copied:false};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({seen:S.seen, b:S.b})); } catch (e) {} };
+const app = document.getElementById('app');
+const getOrg = id => ORGS.find(o => o.id === id);
+
+function viewHome(){
+  return `<h1>Meet the employers</h1>
+  <p class="lead">Three real companies are coming to watch your pitches on Wednesday. Explore each one, then pick the department your team will work in.</p>
+  <p class="note"><strong>Worth knowing:</strong> the facts about each company are real and checked. The departments and day-to-day details are a well-researched picture of how a company like this is likely to work, made for this activity rather than confirmed by the companies.</p>
+  <div class="orgs">${ORGS.map(o => `<button class="org" data-org="${o.id}">
+    <div class="art" style="background:${o.bg}">${ICON[o.icon]}</div>
+    <div class="tx"><div class="nm">${o.name}</div><div class="tg">${o.tag}</div><div class="go">Explore ${o.name} →</div></div>
+  </button>`).join('')}</div>`;
+}
+function viewOrg(o){
+  return `<button class="back" data-nav="home">← All employers</button>
+  <h1>${o.name}</h1><p class="lead">${o.tag}</p>
+  <div class="glance"><h3>At a glance: real, checked facts</h3><p>${o.glance}</p>
+  <div class="facts">${o.facts.map(f => `<span class="fact">${f}</span>`).join('')}</div></div>
+  <h2>Four departments</h2><p class="lead" style="font-size:16px">Tap a department to see what it does.</p>
+  <div class="depts">${o.depts.map((d,i) => `<button class="dept" data-dept="${i}">
+    <span class="dn">${d.n}</span><span class="ds">${d.s}</span>${S.seen.includes(o.id+i) ? '<span class="seen">✓ Read</span>' : ''}</button>`).join('')}</div>`;
+}
+function viewDept(o,d){
+  const box = (t,x) => `<div class="box"><h3>${t}</h3><p>${x}</p></div>`;
+  return `<button class="back" data-nav="org">← Back to ${o.name}</button>
+  <h1>${d.n}</h1><p class="lead">${o.name} · ${d.s}</p>
+  <div class="sec">${box('What we do',d.what)}${box('Who we serve',d.who)}${box('A typical day',d.day)}${box('Tools and systems',d.tools)}
+  <div class="box warn"><span class="tagi">Illustrative, not confirmed</span><h3>Where things get tricky</h3><p>${d.wrong}</p></div></div>
+  <div class="row"><button class="btn" data-gobudget="${o.id}|${o.depts.indexOf(d)}">This is our department: start the AI Budget →</button></div>`;
+}
+
+const PER = 2;
+function steps(n){
+  return `<div class="steps">${['Company','Department','Secret vote','Your pitch'].map((t,i) => `<span class="${i===n?'on':''}">${i+1}. ${t}</span>`).join('')}</div>`;
+}
+function voteTally(d){
+  const t = d.opps.map(() => 0);
+  S.b.votes.forEach(v => v.forEach(j => t[j]++));
+  return t;
+}
+function resetLink(){
+  return `<div class="row"><button class="btn ghost" data-ask-reset>Start again</button></div>
+    ${S.confirm ? `<div class="confirm">This clears your votes, pitch and case starter on this laptop. <div class="row"><button class="btn" data-do-reset>Yes, clear it</button><button class="btn ghost" data-cancel>Keep my work</button></div></div>` : ''}`;
+}
+function viewBudget(){
+  const b = S.b;
+  if (!b.org) return `${steps(0)}<h1>AI Budget</h1><p class="lead">Your department has 5 problems where AI could help. Everyone in your team gets 2 votes, and can put them wherever they like. The problem with the most votes is the one your team pitches on Wednesday.</p>
+    <h2>Which company is your team working with?</h2><div class="pills">${ORGS.map(o => `<button class="pick" data-borg="${o.id}">${o.name}</button>`).join('')}</div>`;
+  const o = getOrg(b.org);
+  if (b.dept === null) return `${steps(1)}<button class="back" data-breset="org">← Change company</button><h1>${o.name}</h1>
+    <h2>Which department is your team?</h2><p class="lead" style="font-size:16px">You’ll only see your own department’s problems.</p><div class="pills">${o.depts.map((d,i) => `<button class="pick" data-bdept="${i}">${d.n}</button>`).join('')}</div>`;
+  const d = o.depts[b.dept];
+  const head = `<button class="back" data-breset="dept">← Change department</button><h1>${d.n}</h1>`;
+
+  if (b.phase === 'discuss') return `${steps(2)}${head}
+    <p class="lead">${o.name} · Read all five problems out loud. Talk for a few minutes: which would make the biggest difference, and to who?</p>
+    <div class="grp">${d.opps.map(t => `<div class="opp" style="cursor:default"><span>${t}</span></div>`).join('')}</div>
+    <h2>How many people are voting?</h2>
+    <div class="pills">${[3,4,5,6].map(n => `<button class="pick" data-size="${n}" aria-pressed="${b.size===n}" style="${b.size===n ? 'border-color:var(--p);background:var(--soft)' : ''}">${b.size===n ? '✓ ' : ''}${n} people</button>`).join('')}</div>
+    <div class="row"><button class="btn" data-phase="vote">Start the secret vote →</button></div>${resetLink()}`;
+
+  if (b.phase === 'pass') return `${steps(2)}${head}
+    <div class="result" style="text-align:center;padding:36px 22px"><h2>Votes locked in</h2>
+    <p class="lead" style="margin:6px auto 18px">Pass the laptop to voter ${b.votes.length + 1} of ${b.size}. No peeking at anyone else’s votes.</p>
+    <button class="btn" data-phase="vote">I’m voter ${b.votes.length + 1}: show me the problems</button></div>`;
+
+  if (b.phase === 'vote') {
+    const left = PER - b.cur.length;
+    return `${steps(2)}${head}
+    <div class="tray" role="status"><div class="coins">${Array.from({length:PER},(_,i) => `<span class="coin ${i < b.cur.length ? 'used' : ''}"></span>`).join('')}</div>
+    <div><div class="lbl">Voter ${b.votes.length + 1} of ${b.size}: ${left} vote${left===1?'':'s'} left</div><div class="hint">Tap a problem to give it a vote. Feel strongly? Put both votes on one. Use “Take back” to change your mind.</div></div></div>
+    <div class="grp">${d.opps.map((t,j) => { const n = b.cur.filter(x => x === j).length;
+      return `<div class="vrow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 10px">
+      <button class="opp" style="margin:0;flex:1 1 300px;${n ? 'opacity:1' : ''}" data-vote="${j}" aria-pressed="${n>0}" ${left===0 ? 'disabled' : ''} aria-label="Add a vote: ${esc(t)}">
+        <span style="display:flex;gap:4px;flex:none;width:72px">${[0,1].map(k => `<span class="slot" style="width:32px;height:32px;${k<n ? 'background:var(--c);border:3px solid var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)' : ''}"></span>`).join('')}</span>
+        <span>${t}</span></button>
+      ${n ? `<button class="btn ghost" style="flex:0 0 auto;padding:10px 16px;min-height:44px" data-unvote="${j}">− Take back</button>` : ''}</div>`; }).join('')}</div>
+    <div class="row"><button class="btn" data-lock ${left ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''}>Lock in my votes</button></div>`;
+  }
+
+  if (b.phase === 'ready') return `${steps(2)}${head}
+    <div class="result" style="text-align:center;padding:36px 22px"><h2>Everyone has voted</h2>
+    <p class="lead" style="margin:6px auto 18px">Gather round the laptop before you reveal the result.</p>
+    <button class="btn" data-phase="reveal">Reveal the result</button></div>`;
+
+  return `${steps(3)}${head}${viewResult(d)}${resetLink()}`;
+}
+function viewResult(d){
+  const b = S.b, tally = voteTally(d), max = Math.max(...tally), total = b.votes.length * PER;
+  const order = d.opps.map((_,j) => j).sort((x,y) => tally[y] - tally[x]);
+  const top = order.filter(j => tally[j] === max);
+  if (top.length === 1 && b.pitch === null) b.pitch = top[0];
+  const bars = order.map(j => `<div style="margin:0 0 14px"><div style="display:flex;justify-content:space-between;gap:12px;font-weight:${tally[j]===max?700:400}"><span>${esc(d.opps[j])}</span><span style="white-space:nowrap">${tally[j]} vote${tally[j]===1?'':'s'}</span></div>
+    <div style="height:14px;background:var(--line);border-radius:7px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${max ? tally[j]/max*100 : 0}%;background:${tally[j]===max ? 'var(--p)' : 'var(--c)'};border-radius:7px"></div></div></div>`).join('');
+  const tie = top.length > 1;
+  return `<div class="result"><h2>The result</h2><p style="margin:0 0 14px;color:var(--sub);font-size:15px">${b.votes.length} voters · ${total} votes</p>${bars}</div>
+  ${tie ? `<h2>It’s a tie</h2><p class="lead" style="font-size:16px">Talk it through: make the best case for each one, then choose your pitch together.</p>
+    <div class="pills">${top.map(j => `<button class="pick" data-pitch="${j}" aria-pressed="${b.pitch===j}" style="${b.pitch===j ? 'border-color:var(--p);background:var(--soft)' : ''}">${b.pitch===j ? '✓ ' : ''}${esc(d.opps[j])}</button>`).join('')}</div>`
+  : `<div class="result" style="background:var(--soft)"><h2>Your team’s pitch</h2><p style="margin:0;font-size:19px;font-weight:700">${esc(d.opps[top[0]])}</p></div>`}
+  <div class="row"><button class="btn ghost" data-revote>Vote again</button></div>
+  ${b.pitch !== null ? `<div class="result"><h2>Case starter</h2><p style="margin:0">Each box becomes one of your slides. Keep it short: you'll polish it on Tuesday. Choose your team's <strong>security lead</strong> now; they lead the last box.</p>
+    <label for="csp">The problem (Slide 2)<small>What goes wrong, how often, and who feels it?</small></label><textarea id="csp" data-cs="p">${esc(b.cs.p||'')}</textarea>
+    <label for="csy">Why this one (Slide 3)<small>Why did this problem win the vote? What made it matter more than the others?</small></label><textarea id="csy" data-cs="y">${esc(b.cs.y||'')}</textarea>
+    <label for="csa">Our AI idea (Slide 4)<small>What goes in, what does the AI do, and what comes out?</small></label><textarea id="csa" data-cs="a">${esc(b.cs.a||'')}</textarea>
+    <label for="css">Keeping it safe (Slide 5)<small>What could go wrong: a mistake, a data leak, an attack or misuse? What would you protect, and who decides in the end?</small></label><textarea id="css" data-cs="s">${esc(b.cs.s||'')}</textarea>
+    <div class="row"><button class="btn" data-copy>Copy everything for Canva</button>${S.copied ? '<span class="toast">Copied</span>' : ''}</div></div>` : ''}`;
+}
+
+function render(){
+  document.getElementById('tabExplore').setAttribute('aria-current', S.tab==='explore' ? 'page' : 'false');
+  document.getElementById('tabBudget').setAttribute('aria-current', S.tab==='budget' ? 'page' : 'false');
+  if (S.tab === 'budget') { app.innerHTML = viewBudget(); return; }
+  const o = getOrg(S.org);
+  app.innerHTML = !o ? viewHome() : S.dept === null ? viewOrg(o) : viewDept(o, o.depts[S.dept]);
+}
+function go(fn){ fn(); S.copied = false; render(); window.scrollTo(0,0); }
+
+document.getElementById('tabExplore').onclick = () => go(() => { S.tab = 'explore'; });
+document.getElementById('tabBudget').onclick = () => go(() => { S.tab = 'budget'; });
+
+app.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset, b = S.b;
+  if (d.org) return go(() => { S.org = d.org; S.dept = null; });
+  if (d.nav === 'home') return go(() => { S.org = null; S.dept = null; });
+  if (d.nav === 'org') return go(() => { S.dept = null; });
+  if (d.dept !== undefined) return go(() => { S.dept = +d.dept; if (!S.seen.includes(S.org+d.dept)) S.seen.push(S.org+d.dept); save(); });
+  if (d.gobudget) return go(() => { const [oi,di] = d.gobudget.split('|'); if (b.org !== oi || b.dept !== +di) Object.assign(b, {org:oi, dept:+di, votes:[], cur:[], phase:'discuss', pitch:null}); S.tab = 'budget'; save(); });
+  if (d.borg) return go(() => { Object.assign(b, {org:d.borg, dept:null, votes:[], cur:[], phase:'discuss', pitch:null}); save(); });
+  if (d.bdept !== undefined) return go(() => { Object.assign(b, {dept:+d.bdept, votes:[], cur:[], phase:'discuss', pitch:null}); save(); });
+  if (d.breset === 'org') return go(() => { Object.assign(b, {org:null, dept:null, votes:[], cur:[], phase:'discuss', pitch:null}); save(); });
+  if (d.breset === 'dept') return go(() => { Object.assign(b, {dept:null, votes:[], cur:[], phase:'discuss', pitch:null}); save(); });
+  const stay = () => { save(); const y = window.scrollY; render(); window.scrollTo(0,y); };
+  if (d.size) { b.size = +d.size; return stay(); }
+  if (d.phase) return go(() => { if (d.phase === 'vote') b.cur = []; b.phase = d.phase; save(); });
+  if (d.vote !== undefined) { if (b.cur.length < PER) b.cur.push(+d.vote); return stay(); }
+  if (d.unvote !== undefined) { const i = b.cur.indexOf(+d.unvote); if (i > -1) b.cur.splice(i,1); return stay(); }
+  if (t.hasAttribute('data-lock')) { if (b.cur.length < PER) return; return go(() => { b.votes.push(b.cur.slice()); b.cur = []; b.phase = b.votes.length >= b.size ? 'ready' : 'pass'; save(); }); }
+  if (t.hasAttribute('data-revote')) return go(() => { Object.assign(b, {votes:[], cur:[], phase:'discuss', pitch:null}); save(); });
+  if (d.pitch !== undefined) { b.pitch = +d.pitch; return stay(); }
+  if (t.hasAttribute('data-ask-reset')) { S.confirm = true; const y = window.scrollY; render(); window.scrollTo(0,y); return; }
+  if (t.hasAttribute('data-cancel')) { S.confirm = false; render(); return; }
+  if (t.hasAttribute('data-do-reset')) return go(() => { S.confirm = false; S.b = {org:null, dept:null, size:5, phase:'discuss', votes:[], cur:[], pitch:null, cs:{p:'',y:'',a:'',s:''}}; save(); });
+  if (t.hasAttribute('data-copy')) {
+    const o = getOrg(b.org);
+    const text = `${o.name} · ${o.depts[b.dept].n}\nChosen problem: ${o.depts[b.dept].opps[b.pitch]}\n\nSlide 2 · The problem: ${b.cs.p||''}\nSlide 3 · Why this one: ${b.cs.y||''}\nSlide 4 · Our AI idea: ${b.cs.a||''}\nSlide 5 · Keeping it safe: ${b.cs.s||''}`;
+    const done = () => { S.copied = true; const y = window.scrollY; render(); window.scrollTo(0,y); };
+    try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (err) {}
+  }
+});
+app.addEventListener('input', e => {
+  const k = e.target.dataset.cs; if (k) { S.b.cs[k] = e.target.value; save(); }
+});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Check · TechFirst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.qbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 24px}
+.q{background:var(--p);color:#fff;border-radius:16px;padding:16px 18px}
+.q b{display:block;color:var(--c);font-size:14px;margin-bottom:4px}
+.q span{font-size:19px;font-weight:700;line-height:1.3}
+.ex h3{font-size:19px}
+.ans{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.show-ans .ans{display:block}
+.ans dt{font-weight:700;color:var(--t);font-size:14px;margin-top:8px}
+.ans dd{margin:2px 0 0}
+.ans .l3only{background:var(--tsoft);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 20px}
+.toggle input{width:24px;height:24px}
+.mine{background:var(--card);border:3px solid var(--p);border-radius:18px;padding:20px 22px;margin-top:30px}
+</style>
+</head>
+<body data-page="risk">
+<main>
+  <p class="kicker">Tuesday 10:40 · 20 minutes</p>
+  <h1>Risk Check</h1>
+  <p class="lead">Every AI idea at work raises the same three questions. Practise on these real-world examples, then ask them about your own idea. Your security lead takes notes: this becomes Slide 5.</p>
+
+  <div class="qbar">
+    <div class="q"><b>Question 1</b><span>Does a human need to check this?</span></div>
+    <div class="q"><b>Question 2</b><span>What data does it touch?</span></div>
+    <div class="q"><b>Question 3</b><span>What could a mistake or an attacker do?</span></div>
+  </div>
+
+  <div class="row noprint" style="margin:0 0 6px">
+    <div class="seg" data-level role="group" aria-label="Level" style="margin:0"><button data-l="l2">Level 2</button><button data-l="l3">Level 3</button></div>
+    <label class="toggle" style="margin:0"><input type="checkbox" id="showAns"> Show model answers (staff)</label>
+  </div>
+  <p class="note"><strong>How to run it:</strong> spend about 10 minutes on the examples (two or three each is fine), then 10 minutes on your own idea at the bottom of the page.</p>
+
+  <div class="grid" id="examples"></div>
+
+  <section class="mine">
+    <h2 style="margin-top:0">Now your idea</h2>
+    <p>Write your team's answers. These become your Slide 5: <strong>Keeping it safe</strong>.</p>
+    <label for="m0">Does a human need to check it?<small>When, and who? What decision should always stay with a person?</small></label>
+    <textarea id="m0" data-k="h"></textarea>
+    <label for="m1">What data does it touch?<small>Whose data is it? Who should be able to see it, and who shouldn't?</small></label>
+    <textarea id="m1" data-k="d"></textarea>
+    <label for="m2">What could a mistake or an attacker do?<small>What if it gets it wrong? What if someone steals the data or tricks the AI? How would you protect against that?</small></label>
+    <textarea id="m2" data-k="r"></textarea>
+    <div class="row"><button class="btn" id="copyMine">Copy for Slide 5</button></div>
+  </section>
+</main>
+<script src="assets/common.js"></script>
+<script>
+{
+const E = [
+ {t:'A chatbot answers customers’ billing questions', w:'Welcomm · Customer Service',
+  h:'Yes, for complaints, refunds and anything it isn’t sure about. A person should handle unhappy customers.',
+  d:'Customer names, accounts, bills and contract details: personal data protected by law (GDPR).',
+  r:'A mistake: giving the wrong price or a wrong promise. An attacker: pretending to be a customer to get someone else’s account details.',
+  l3:'Social engineering and prompt injection: someone types instructions to make the bot ignore its rules. Controls: check identity before showing account details, limit what the bot can see.'},
+ {t:'AI checks drone photos of a bridge for cracks', w:'Galliford Try · Highways & Water',
+  h:'Yes. An engineer should confirm every crack it flags, and spot-check photos it says are fine.',
+  d:'Photos and exact locations of important roads and bridges.',
+  r:'A mistake: missing a real crack. An attacker: stealing maps of critical infrastructure, or swapping in fake photos.',
+  l3:'Data integrity: how do you know the photos haven’t been changed? Controls: secure storage, signed images, access only for named staff.'},
+ {t:'AI predicts when a biogas unit will break down', w:'Verdemobil Biogaz · Plant Operations',
+  h:'Yes. An engineer decides whether to shut a unit down or send someone out.',
+  d:'Live sensor readings from machines, connected to the plant’s control system.',
+  r:'A mistake: a false alarm sends engineers out for nothing, or a missed warning means a breakdown. An attacker: getting into the control system through the connection.',
+  l3:'Industrial control systems are a real target. Controls: keep the AI read-only, separate the network, monitor for unusual access.'},
+ {t:'AI writes the daily safety briefing', w:'Galliford Try · Health, Safety & Environment',
+  h:'Yes, always. The site supervisor must check and sign it before it’s read out.',
+  d:'Site plans, incident reports and sometimes workers’ names.',
+  r:'A mistake: leaving out a real hazard, so someone gets hurt. A leak: incident reports with names getting out.',
+  l3:'Hallucination: AI can invent details that sound right. Controls: a human sign-off step, and names removed before reports go into the AI.'},
+ {t:'AI sorts service desk tickets into queues', w:'Welcomm · Technical Service Desk',
+  h:'Sometimes. Staff spot-check the sorting and handle anything marked urgent.',
+  d:'Customer emails, which sometimes include passwords or screenshots by mistake.',
+  r:'A mistake: an urgent outage ends up at the back of the queue. An attacker: a fake ticket designed to jump the queue or trick an engineer.',
+  l3:'Phishing via the help desk is common. Controls: verify who sent a ticket before acting, strip passwords automatically.'},
+ {t:'A camera checks workers’ training cards at the site gate', w:'Galliford Try · Health, Safety & Environment',
+  h:'Yes. Gate staff handle anything the system rejects, and nobody is refused entry by the AI alone.',
+  d:'Faces and ID cards: biometric data, which is extra sensitive.',
+  r:'A mistake: letting in someone without training, or blocking someone who should get in. An attacker: a fake card or a photo held up to the camera.',
+  l3:'Bias: face recognition can work less well for some groups. Controls: test it fairly, keep a human decision, delete images quickly.'},
+ {t:'AI drafts sales quotes for new customers', w:'Welcomm · Sales',
+  h:'Yes. A salesperson checks every price and promise before a quote is sent.',
+  d:'Supplier prices, customers’ current contracts and spending.',
+  r:'A mistake: quoting the wrong price, which the company may have to honour. A leak: prices or customer lists reaching a competitor.',
+  l3:'Data leakage through prompts: staff pasting customer lists into public AI tools. Controls: use an approved, private AI tool only.'},
+ {t:'AI turns sensor data into monthly reports for customers', w:'Verdemobil Biogaz · IT, Data & Remote Monitoring',
+  h:'Yes. Someone reviews each report before it goes to a customer.',
+  d:'How much gas each site makes, and how its machines are running.',
+  r:'A mistake: wrong numbers sent to a customer. A leak: one customer seeing another customer’s data.',
+  l3:'Access control: each customer must only ever see their own site. Controls: check permissions, test with dummy data first.'}
+];
+document.getElementById('examples').innerHTML = E.map((x,i) => `<article class="card ex">
+  <span class="tag">${i+1}</span><span class="tag grey">${x.w}</span>
+  <h3>${x.t}</h3>
+  <dl class="ans"><dt>Does a human need to check?</dt><dd>${x.h}</dd><dt>What data does it touch?</dt><dd>${x.d}</dd><dt>What could a mistake or attacker do?</dt><dd>${x.r}</dd>
+  <dd class="l3only"><strong>Level 3:</strong> ${x.l3}</dd></dl>
+</article>`).join('');
+const sa = document.getElementById('showAns');
+sa.addEventListener('change', () => document.body.classList.toggle('show-ans', sa.checked));
+const KEY = 'tf-riskcheck';
+const st = TF.load(KEY, {h:'',d:'',r:''});
+document.querySelectorAll('[data-k]').forEach(t => { t.value = st[t.dataset.k] || ''; t.addEventListener('input', () => { st[t.dataset.k] = t.value; TF.save(KEY, st); }); });
+document.getElementById('copyMine').addEventListener('click', e => {
+  TF.copy(`Slide 5 · Keeping it safe\nHuman check: ${st.h}\nData it touches: ${st.d}\nRisks and protection: ${st.r}`, e.target);
+});
+TF.levels();
+}
+</script>
+</body>
+</html>

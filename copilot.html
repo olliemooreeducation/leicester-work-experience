@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copilot prompt cards · TechFirst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 26px}
+.rules .rule{margin:0}
+.rules .rule b{display:block;font-size:20px;color:var(--c);margin-bottom:4px}
+.prompt{background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 6px;font-size:16px}
+.slide h3{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+.tips li{margin-bottom:8px}
+</style>
+</head>
+<body data-page="copilot">
+<main>
+  <p class="kicker">Tuesday</p>
+  <h1>Copilot prompt cards</h1>
+  <p class="lead">Use Copilot to research and reword, never to think for you. Copy a prompt, swap the words in [square brackets] for your own, and check what comes back.</p>
+
+  <div class="rules">
+    <div class="rule"><b>Rule 1</b>Never paste personal or company data into Copilot: no names, emails, passwords, customer details or anything marked private. That's a real cyber security rule in every workplace.</div>
+    <div class="rule"><b>Rule 2</b>If you can't explain it out loud, it doesn't go on the slide. Copilot can be wrong, sound confident, and make things up.</div>
+  </div>
+
+  <div class="seg" data-level role="group" aria-label="Level"><button data-l="l2">Level 2</button><button data-l="l3">Level 3</button></div>
+
+  <div class="grid" id="prompts"></div>
+
+  <section class="l3only">
+    <h2>Level 3: make your prompts better</h2>
+    <div class="card"><ul class="tips">
+      <li><strong>Give it a role:</strong> "You are an IT security analyst at a construction company..."</li>
+      <li><strong>Give it context:</strong> say who the department serves and what the problem is.</li>
+      <li><strong>Ask for a format:</strong> "Answer in three bullet points of under 15 words."</li>
+      <li><strong>Push back:</strong> "What's the weakest part of this idea?" or "What have you assumed?"</li>
+      <li><strong>Check it:</strong> ask for sources, then open one and see if it really says that.</li>
+    </ul></div>
+  </section>
+</main>
+<script src="assets/common.js"></script>
+<script>
+{
+const P = [
+ {n:1, t:'Meet the department', p:['Explain what a [department name] team at a [type of company] does, in three sentences a 16-year-old would understand.','Who are the customers or colleagues that a [department name] team helps every day? Give three examples.']},
+ {n:2, t:'The problem', p:['In a [department name] team, why might [our problem] happen? Give three possible causes.','Who would be affected if [our problem] kept happening, and how?']},
+ {n:3, t:'Why this one', p:['Here are two reasons we chose [our problem] over other problems: [reason 1], [reason 2]. Help me say this in two short, clear sentences.']},
+ {n:4, t:'Our AI idea', p:['Give me three real examples of AI being used to [solve this kind of problem] in a workplace.','Explain simply how an AI tool could [what our AI does]. What information would it need, and what would it produce?']},
+ {n:5, t:'Keeping it safe', p:['What are the main security and privacy risks of using AI to [what our AI does]?','How could someone trick or misuse an AI tool that [what our AI does]? How could a company protect against that?']},
+ {n:'✓', t:'Any slide', p:['Make this sentence clearer and shorter: [paste your sentence].','Turn this into no more than 30 words for a slide: [paste your notes].']}
+];
+document.getElementById('prompts').innerHTML = P.map((s,i) => `<article class="card slide">
+  <h3><span class="num">${s.n}</span>${s.t}</h3>
+  ${s.p.map((q,j) => `<div class="prompt" id="p${i}-${j}">${TF.esc(q)}</div><button class="btn small ghost" data-copy="p${i}-${j}">Copy prompt</button>`).join('')}
+</article>`).join('');
+document.getElementById('prompts').addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  TF.copy(document.getElementById(b.dataset.copy).textContent, b);
+});
+TF.levels();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide helper · TechFirst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.jump a{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;text-decoration:none;color:var(--p)}
+.sl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 18px}
+.sl h2{margin:0 0 4px;display:flex;gap:12px;align-items:center}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.sl .who{color:var(--sub);margin:0 0 10px}
+.sl ul{margin:6px 0 0;padding-left:20px}.sl li{margin-bottom:4px}
+.starters{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.starters p{margin:0 0 4px;font-style:italic}
+.stretch{background:var(--tsoft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.ex{background:var(--p);color:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:180px}
+.ex small{color:var(--c);font-weight:700}
+.ex .t{font-size:22px;font-weight:900;line-height:1.15}
+.ex .b{color:var(--ice)}
+@media(max-width:760px){.sl{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="helper">
+<main>
+  <p class="kicker">Tuesday</p>
+  <h1>Slide helper</h1>
+  <p class="lead">One slide each, about 45 seconds each, no more than 30 words a slide. On the right is a worked example for a made-up department, so you can see what "clear" looks like.</p>
+  <div class="seg" data-level role="group" aria-label="Level"><button data-l="l2">Level 2</button><button data-l="l3">Level 3</button></div>
+  <nav class="jump" id="jump" aria-label="Slides"></nav>
+  <div id="slides"></div>
+</main>
+<script src="assets/common.js"></script>
+<script>
+{
+const D = [
+ {n:'C', t:'Cover', who:'Not presented', q:['Team name','Company and department','Everyone’s first names'], st:['Team [name] · [company] · [department]'], l3:'Add one line that hooks the audience, like a question your pitch answers.', ex:['Team Example','Meridian Leisure Centre · Member Services']},
+ {n:1, t:'Meet the department', who:'Presenter 1', q:['What does the department do?','Who does it serve: customers, colleagues, the public?','One fact that shows why it matters'], st:['Our department helps...','Every day, we...','Without us,...'], l3:'Show where the department fits in the company: who depends on it?', ex:['Meet Member Services','We run reception, bookings and memberships for 4,000 local members, from families to swimmers aged 80.']},
+ {n:2, t:'The problem', who:'Presenter 2', q:['What goes wrong?','How often does it happen?','Who feels it first, and how?'], st:['The problem is...','It happens...','This affects... because...'], l3:'Estimate the cost: time lost per week, or customers affected.', ex:['The problem','Members phone with the same booking questions every day. Calls queue at 5pm, so staff can’t help people at the desk.']},
+ {n:3, t:'Why this one', who:'Presenter 3', q:['How did your vote go?','Why did this problem matter more than the others?','What did your team disagree about?'], st:['We had five problems and voted.','This one won because...','We also considered... but...'], l3:'Name the trade-off: what are you choosing not to fix, and why is that OK for now?', ex:['Why this one','It won 6 votes to 2. It happens daily, it frustrates members and staff, and fixing it frees staff for people who need help in person.']},
+ {n:4, t:'Our AI idea', who:'Presenter 4', q:['What goes in?','What does the AI do with it?','What comes out, and who uses it?'], st:['Our idea is...','It takes... and...','The result is... which helps...'], l3:'Say what data it needs to learn from, and how you’d know it’s working (what would you measure?).', ex:['Our AI idea','A booking assistant on the website. In: a member’s question. AI: finds the answer in timetables and policies. Out: a clear reply, or a hand-over to staff.']},
+ {n:5, t:'Keeping it safe', who:'Security lead', q:['What could go wrong: a mistake, a data leak, an attack or misuse?','What data would you protect, and how?','Who decides in the end?'], st:['One risk is...','To protect..., we would...','A person still decides...'], l3:'Name a specific attack (phishing, prompt injection, stolen logins, poisoned data) and a control that stops it.', ex:['Keeping it safe','Risk: someone tricks it into showing another member’s details. Protect: it can’t see payment or personal records. Staff decide on refunds and complaints.']}
+];
+document.getElementById('jump').innerHTML = D.map(d => `<a href="#s-${d.n}">${d.n === 'C' ? 'Cover' : 'Slide ' + d.n}</a>`).join('');
+document.getElementById('slides').innerHTML = D.map(d => `<section class="sl" id="s-${d.n}">
+  <div>
+    <h2><span class="num">${d.n}</span>${d.t}</h2>
+    <p class="who">${d.who}</p>
+    <strong>Answer these:</strong>
+    <ul>${d.q.map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="starters l2only"><strong>Sentence starters</strong>${d.st.map(x => `<p>${x}</p>`).join('')}</div>
+    <div class="stretch l3only"><strong>Level 3 stretch:</strong> ${d.l3}</div>
+  </div>
+  <div class="ex" aria-label="Worked example"><small>Worked example</small><span class="t">${d.ex[0]}</span><span class="b">${d.ex[1]}</span></div>
+</section>`).join('');
+TF.levels();
+}
+</script>
+</body>
+</html>

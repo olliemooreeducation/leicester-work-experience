@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wednesday run sheet · TechFirst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tabs2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tabs2 button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;color:var(--p)}
+.tabs2 button[aria-selected=true]{background:var(--p);color:#fff;border-color:var(--p)}
+.panel{display:none}.panel.on{display:block}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 8px}
+.sched li.now{border-color:var(--p);background:var(--soft)}
+.sched li.past{opacity:.55}
+.sched .tm{font-weight:900;color:var(--p);white-space:nowrap}
+.sched b{display:block}
+.nowtag{display:inline-block;background:var(--p);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.stage{background:var(--p);color:#fff;border-radius:22px;padding:24px;text-align:center;margin:0 0 20px}
+.stage.q{background:var(--t)}.stage.c{background:#18191C}
+.stage .who{font-size:22px;font-weight:700;color:var(--c)}
+.stage .phase{font-size:18px;color:var(--ice)}
+.stage .big{font-size:clamp(72px,16vw,150px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0}
+.stage .btn{background:#fff;color:var(--p)}
+.ro input{border:2px solid var(--line);border-radius:8px;padding:8px;width:100%;font-size:15px}
+.ro tr.cur td{background:var(--soft)}
+blockquote{margin:0 0 14px;background:var(--card);border-left:5px solid var(--p);border-radius:10px;padding:16px 20px;font-size:18px}
+@media(max-width:600px){.sched li{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body data-page="runsheet">
+<main>
+  <p class="kicker">For college staff · Wednesday</p>
+  <h1>Wednesday run sheet</h1>
+  <p class="lead">Everything for the day in one place. Ollie is on call remotely all day: message him with any problem. Matthew coordinates the afternoon roles.</p>
+  <div class="tabs2" role="tablist">
+    <button role="tab" data-p="day" aria-selected="true">The day</button>
+    <button role="tab" data-p="pitch" aria-selected="false">Pitch timer and running order</button>
+    <button role="tab" data-p="scripts" aria-selected="false">Scripts</button>
+    <button role="tab" data-p="whatif" aria-selected="false">What if</button>
+  </div>
+
+  <section class="panel on" id="day">
+    <ul class="sched" id="sched"></ul>
+  </section>
+
+  <section class="panel" id="pitch">
+    <div class="stage" id="stage">
+      <div class="who" id="who">Team 1</div>
+      <div class="phase" id="phase">Ready: 4-minute pitch</div>
+      <div class="big" id="big" role="timer" aria-live="off">4:00</div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="go">Start pitch</button>
+        <button class="btn" id="next">Next team</button>
+      </div>
+    </div>
+    <p class="note"><strong>Each 9-minute slot:</strong> 4 minutes to pitch, then the timer moves straight to 3 minutes of questions, then 2 minutes to change over. Show the "1 minute left" card at 3:00 and "Time" at 4:00. If a team overruns by a minute, let them finish: the changeover absorbs it.</p>
+    <h2>Running order</h2>
+    <p>Ollie fills this in on Monday evening. You can also type in the boxes; changes are saved on this laptop.</p>
+    <div class="scroll"><table class="ro"><thead><tr><th>Slot</th><th>Time</th><th>Company</th><th>Team</th><th>Department</th></tr></thead><tbody id="ro"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="scripts">
+    <h2 style="margin-top:0">Welcome · 13:00</h2>
+    <blockquote>"Good afternoon, and thank you for coming. Since Monday, these students have been working as teams inside a department at one of your organisations. Each team noticed a real problem, chose an idea for how AI could help, and thought hard about how to keep it safe and where a person still needs to make the decision. They're not here to sell you a finished product. They're here to show you what they noticed and make a clear case. Each team has four minutes, and then three minutes for your questions. Please be honest and kind: your questions are the best part of their week."</blockquote>
+    <h2>Employer question prompts</h2>
+    <div class="card"><ul>
+      <li>What made you choose this problem over the others?</li>
+      <li>Who in the department would notice the difference first?</li>
+      <li>How would you keep the data safe?</li>
+      <li>What could go wrong if nobody checked the AI?</li>
+      <li>What would you need to find out next?</li>
+      <li>What did your team disagree about?</li>
+    </ul></div>
+    <h2>Close · 14:54</h2>
+    <blockquote>"Thank you to every team, and to our employers. Can we ask each employer for one thing that impressed you this afternoon?" <em>(One sentence from each employer.)</em> "Everyone here has done something most people never do: stood up in front of real employers and made a case. Well done."</blockquote>
+    <h2>Confidence routine · 11:25</h2>
+    <div class="card"><ol>
+      <li><strong>Breathe (2 min):</strong> everyone stands, breathes in for four counts and out for six, three times.</li>
+      <li><strong>First line (5 min):</strong> each team says its first sentence out loud three times, louder each time.</li>
+      <li><strong>What if (5 min):</strong> "What if you forget your words?" Look at the slide, say its title, carry on. "What if an employer asks something you don't know?" Say: "That's a great question; we'd want to find out by..."</li>
+      <li><strong>Tie back (3 min):</strong> "You know your department better than anyone in that room this afternoon."</li>
+    </ol></div>
+  </section>
+
+  <section class="panel" id="whatif">
+    <div class="scroll"><table>
+      <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>A team's Canva won't open</td><td>Ask Ollie for their latest PDF backup and rehearse from that.</td></tr>
+        <tr><td>A team member is absent</td><td>The team uses the cover roles agreed on Tuesday.</td></tr>
+        <tr><td>A team is well behind</td><td>Prioritise Slides 1, 2 and 5. A clear problem and a clear "keeping it safe" beats five half-finished slides.</td></tr>
+        <tr><td>A PDF won't open in the afternoon</td><td>Let the team present from Canva on their own laptop.</td></tr>
+        <tr><td>The screen fails</td><td>Teams present from a laptop facing the employers; keep to time.</td></tr>
+        <tr><td>A team freezes</td><td>Host asks a gentle opening question: "Tell us about your department."</td></tr>
+        <tr><td>An employer arrives late</td><td>Start on time; the support person seats them quietly.</td></tr>
+        <tr><td>Running over time</td><td>Cut questions to 2 minutes for the remaining teams; never cut a pitch short.</td></tr>
+        <tr><td>Anything else</td><td>Message Ollie.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+<script src="assets/common.js"></script>
+<script>
+{
+/* ---- Ollie: edit the running order here on Monday evening ---- */
+const RUNNING_ORDER = [
+  {time:'13:10', company:'Galliford Try', team:'', dept:''},
+  {time:'13:19', company:'Galliford Try', team:'', dept:''},
+  {time:'13:28', company:'Galliford Try', team:'', dept:''},
+  {time:'13:37', company:'Galliford Try', team:'', dept:''},
+  {time:'14:00', company:'Verdemobil Biogaz', team:'', dept:''},
+  {time:'14:09', company:'Verdemobil Biogaz', team:'', dept:''},
+  {time:'14:18', company:'Verdemobil Biogaz', team:'', dept:''},
+  {time:'14:27', company:'Welcomm', team:'', dept:''},
+  {time:'14:36', company:'Welcomm', team:'', dept:''},
+  {time:'14:45', company:'Welcomm', team:'', dept:''}
+];
+const DAY = [
+  ['08:45','08:55','Call with Ollie','Questions, and his list of teams that were behind on Tuesday.'],
+  ['09:00','09:45','Deck quality check','Teams read Ollie’s comments in Canva, then work through the checklist page. Start with the "behind" teams.'],
+  ['09:45','10:30','Rehearsal 1','Partner teams present in turn (4 minutes, timed on the checklist page) and fill in the feedback card. Then 10 minutes to fix the top point.'],
+  ['10:30','10:40','Break',''],
+  ['10:40','11:25','Rehearsal 2 + questions','Same routine with a new partner. Each team writes 3 likely employer questions (one about keeping data safe) and who answers each.'],
+  ['11:25','11:40','Confidence routine','See Scripts.'],
+  ['11:40','12:00','Final edits','Teams stop editing at 11:50. Ollie downloads the final PDFs and sends them to Matthew by 12:15.'],
+  ['12:00','13:00','Lunch','Load PDFs onto the presenter laptop in running order. Employers arrive 12:45.'],
+  ['13:00','13:10','Welcome','Host reads the welcome script.'],
+  ['13:10','13:50','Galliford Try pitches','4 teams, 9-minute slots.'],
+  ['13:50','14:00','Break','Verdemobil teams get ready.'],
+  ['14:00','14:27','Verdemobil Biogaz pitches','3 teams, 9-minute slots.'],
+  ['14:27','14:54','Welcomm pitches','3 teams, 9-minute slots.'],
+  ['14:54','15:00','Close','One sentence from each employer; close script.']
+];
+const mins = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+function drawDay(){
+  const d = new Date(), n = d.getHours()*60 + d.getMinutes();
+  document.getElementById('sched').innerHTML = DAY.map(r => {
+    const s = mins(r[0]), e = mins(r[1]), cls = n >= s && n < e ? 'now' : n >= e ? 'past' : '';
+    return `<li class="${cls}"><span class="tm">${r[0]}–${r[1]}</span><span><b>${r[2]}${cls==='now' ? '<span class="nowtag">Now</span>' : ''}</b>${r[3]}</span></li>`;
+  }).join('');
+}
+drawDay(); setInterval(drawDay, 30000);
+
+/* Tabs */
+document.querySelector('.tabs2').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('.tabs2 button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === b.dataset.p));
+});
+
+/* Running order (editable, saved locally) */
+const RK = 'tf-running-order';
+const ro = TF.load(RK, RUNNING_ORDER.map(r => ({team:r.team, dept:r.dept})));
+let cur = TF.load('tf-ro-cur', 0);
+function drawRO(){
+  document.getElementById('ro').innerHTML = RUNNING_ORDER.map((r,i) => `<tr class="${i===cur ? 'cur' : ''}"><td>${i+1}</td><td>${r.time}</td><td>${r.company}</td>
+    <td><input aria-label="Team for slot ${i+1}" data-i="${i}" data-k="team" value="${TF.esc(ro[i].team || r.team)}" placeholder="Team number"></td>
+    <td><input aria-label="Department for slot ${i+1}" data-i="${i}" data-k="dept" value="${TF.esc(ro[i].dept || r.dept)}" placeholder="Department"></td></tr>`).join('');
+}
+document.getElementById('ro').addEventListener('input', e => {
+  const t = e.target; if (!t.dataset.k) return; ro[+t.dataset.i][t.dataset.k] = t.value; TF.save(RK, ro); label();
+});
+drawRO();
+
+/* Pitch timer: 4:00 pitch → 3:00 questions → 2:00 changeover */
+const PH = [['Pitch',240,''],['Questions',180,'q'],['Changeover',120,'c']];
+let ph = 0, left = PH[0][1], tick = null;
+const st = document.getElementById('stage'), big = document.getElementById('big'), phase = document.getElementById('phase'), go = document.getElementById('go');
+function label(){
+  const r = RUNNING_ORDER[cur], x = ro[cur] || {};
+  document.getElementById('who').textContent = `Slot ${cur+1} · ${r.company}${x.team ? ' · ' + x.team : ''}${x.dept ? ' · ' + x.dept : ''}`;
+}
+function fmt(s){ const a = Math.abs(s); return (s < 0 ? '+' : '') + Math.floor(a/60) + ':' + String(a%60).padStart(2,'0'); }
+function drawT(){
+  big.textContent = fmt(left);
+  st.className = 'stage ' + PH[ph][2];
+  let p = PH[ph][0];
+  if (ph === 0 && left <= 60 && left > 0) p += ': show "1 minute left"';
+  if (ph === 0 && left <= 0) p += ': show "Time"';
+  phase.textContent = tick ? p : (ph === 0 && left === PH[0][1] ? 'Ready: 4-minute pitch' : p + ' (paused)');
+}
+function step(){
+  left--;
+  if (left < 0 && ph === 0 && left < -60) { ph = 1; left = PH[1][1]; }
+  else if (left <= 0 && ph === 0) { /* hold on Time for overrun up to 1 min; host presses Start questions */ }
+  else if (left <= 0 && ph === 1) { ph = 2; left = PH[2][1]; }
+  else if (left <= 0 && ph === 2) { document.getElementById('next').click(); return; }
+  go.textContent = !tick ? 'Start pitch' : ph === 0 ? (left <= 0 ? 'Start questions' : 'Pause') : 'Pause';
+  drawT();
+}
+go.onclick = () => {
+  if (ph === 0 && left <= 0 && tick) { ph = 1; left = PH[1][1]; drawT(); go.textContent = 'Pause'; return; }
+  if (tick) { clearInterval(tick); tick = null; go.textContent = 'Resume'; drawT(); return; }
+  tick = setInterval(step, 1000); go.textContent = 'Pause'; drawT();
+};
+document.getElementById('next').onclick = () => {
+  clearInterval(tick); tick = null; ph = 0; left = PH[0][1];
+  cur = (cur + 1) % RUNNING_ORDER.length; TF.save('tf-ro-cur', cur);
+  go.textContent = 'Start pitch'; drawRO(); label(); drawT();
+};
+label(); drawT();
+}
+</script>
+</body>
+</html>
