@@ -13,10 +13,11 @@ Start at `index.html`, the hub page that links to everything.
 | `copilot.html` | Tuesday | Copilot prompt cards and data rules |
 | `risk-check.html` | Tuesday 10:40 | Risk Check for Slide 5 (staff can show model answers) |
 | `checklist.html` | Wednesday morning | Deck checklist, 4-minute rehearsal timer, feedback card |
+| `employer-questions.html` | Wednesday afternoon | For employers: pitch format and question prompts (not in the student menu) |
 
 ## Staff area
 
-`staff.html` (linked as "Staff" in the footer) is password-protected. It holds the Canva delivery decks, Risk Check model answers, the Wednesday run sheet, the printables and Ollie's check-in times.
+`staff.html` (linked as "Staff" in the footer) is password-protected. It holds the Canva delivery decks (Wednesday has a Week 1 and a Week 2 version), Risk Check model answers, the Wednesday run sheet (with a Week 1 / Week 2 switch), the phone timekeeper screen, team arrangements and Ollie's check-in times. Nothing needs printing.
 
 The staff pages are published **encrypted**: nothing readable is in them until the right password is typed, so viewing the page source doesn't help. Once unlocked, they stay open until the browser tab is closed, or someone presses **Lock**.
 
@@ -34,7 +35,8 @@ Everything students type is saved in their own browser on that laptop. Nothing i
 | --- | --- |
 | Monday deck | https://canva.link/ydzk4gt36klgyc9 |
 | Tuesday deck | https://canva.link/15i9kw907ce4yls |
-| Wednesday deck | https://canva.link/d6t5njo5o8q0mi9 |
+| Wednesday deck, Week 1 (12 teams, 8-minute slots) | https://www.canva.com/d/SbtprNIjSlvQm3f |
+| Wednesday deck, Week 2 (10 teams, 9-minute slots) | https://canva.link/d6t5njo5o8q0mi9 |
 | Student template, L2 | https://canva.link/p6c5i462nzj7vpv |
 | Student template, L3 | https://canva.link/9ubvd95384aawuk |
 | Worked example (Meridian Leisure Centre) | https://canva.link/980gecwkgt9latp |

@@ -18,8 +18,8 @@ from cryptography.hazmat.primitives import hashes
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'staff-src'
-PAGES = ['staff.html', 'staff-run-sheet.html', 'staff-risk-answers.html']
-FILES = {'staff-printables.pdf': 'staff-printables.json'}
+PAGES = ['staff.html', 'staff-run-sheet.html', 'staff-risk-answers.html', 'staff-timekeeper.html']
+FILES = {}  # extra non-HTML files to encrypt, e.g. {'notes.pdf': 'notes.json'}
 ITER = 310000
 
 GATE = """<!DOCTYPE html>

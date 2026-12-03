@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For our employers · TechFirst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.qs{counter-reset:q;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qs li{counter-increment:q;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px 16px 64px;position:relative;font-size:19px;font-weight:500}
+.qs li::before{content:counter(q);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:0 0 26px}
+.fmt div{background:var(--p);color:#fff;border-radius:14px;padding:16px 18px}
+.fmt b{display:block;font-size:30px;font-weight:900;color:var(--c)}
+</style>
+</head>
+<body data-page="employers">
+<main>
+  <p class="kicker">For our employers</p>
+  <h1>Thank you for being here</h1>
+  <p class="lead">Since Monday, each team has worked inside one department at your organisation. They spotted a real problem, chose an AI idea to help with it, and worked out how to keep it safe and where a person still needs to decide. They're not selling a finished product: they're making a clear case for what they noticed.</p>
+
+  <div class="fmt">
+    <div><b>4 min</b>Each team pitches</div>
+    <div><b>3 min</b>Your questions</div>
+    <div><b>5 slides</b>The department, the problem, why this one, the AI idea, keeping it safe</div>
+  </div>
+
+  <h2>Questions you could ask</h2>
+  <ol class="qs">
+    <li>What made you choose this problem over the others?</li>
+    <li>Who in the department would notice the difference first?</li>
+    <li>How would you keep the data safe?</li>
+    <li>What could go wrong if nobody checked the AI?</li>
+    <li>What would you need to find out next?</li>
+    <li>What did your team disagree about?</li>
+  </ol>
+  <p class="note" style="margin-top:20px"><strong>A tip:</strong> honest, kind questions are the best part of their week. If a team freezes, an easy way in is "Tell us about your department."</p>
+</main>
+<script src="assets/common.js"></script>
+</body>
+</html>
