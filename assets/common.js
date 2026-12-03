@@ -23,7 +23,8 @@
   var foot = document.createElement('footer');
   foot.className = 'foot';
   foot.innerHTML = '<div class="in"><span>TechFirst AI Apprenticeship Pathway · Work Experience Week</span>' +
-    '<span class="logos"><img src="assets/in4-purple.svg" alt="IN4 Group"><img src="assets/mega-colour.png" alt="MEGA"></span></div>';
+    '<span class="logos"><img src="assets/in4-purple.svg" alt="IN4 Group"><img src="assets/mega-colour.png" alt="MEGA"></span>' +
+    '<a class="staff-link" href="staff.html">Staff</a></div>';
   document.body.appendChild(foot);
 })();
 

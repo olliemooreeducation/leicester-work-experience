@@ -13,13 +13,20 @@ Start at `index.html`, the hub page that links to everything.
 | `copilot.html` | Tuesday | Copilot prompt cards and data rules |
 | `risk-check.html` | Tuesday 10:40 | Risk Check for Slide 5 (staff can show model answers) |
 | `checklist.html` | Wednesday morning | Deck checklist, 4-minute rehearsal timer, feedback card |
-| `run-sheet.html` | Wednesday (staff) | Timings, pitch timer, running order, scripts, what-ifs |
-| `printables/Leicester_Printables.pdf` | Print before Monday | Team cards, employer question cards, timekeeper cards |
 
-## Before each week
+## Staff area
 
-- **Running order:** edit the `RUNNING_ORDER` list near the bottom of `run-sheet.html` on Monday evening (team numbers and departments). Staff can also type into the table on the page; that is saved on their laptop only.
-- **Saved work:** everything students type is saved in their own browser on that laptop. Nothing is sent anywhere.
+`staff.html` (linked as "Staff" in the footer) is password-protected. It holds the Canva delivery decks, Risk Check model answers, the Wednesday run sheet, the printables and Ollie's check-in times.
+
+The staff pages are published **encrypted**: nothing readable is in them until the right password is typed, so viewing the page source doesn't help. Once unlocked, they stay open until the browser tab is closed, or someone presses **Lock**.
+
+- The password is shared by Ollie. It is not stored in this repo.
+- The readable versions live in `staff-src/`, which is never committed. To change a staff page or the password, edit `staff-src/` and run `STAFF_PASSWORD='...' python3 tools/build_staff.py`. To get `staff-src/` back on another computer, run the same command with `--unlock`.
+- **Running order:** staff type team numbers and departments into the table on the run sheet. It's saved on that laptop only, so fill it in on the presenting laptop.
+
+## Saved work
+
+Everything students type is saved in their own browser on that laptop. Nothing is sent anywhere.
 
 ## Canva
 

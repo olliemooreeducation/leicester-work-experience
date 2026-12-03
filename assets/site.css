@@ -77,3 +77,6 @@ th{background:var(--p);color:#fff;font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.top,.foot,.noprint{display:none!important}body{background:#fff}}
+
+.foot .staff-link{color:var(--sub);font-size:13px;text-decoration:none;opacity:.7}
+.foot .staff-link:hover{opacity:1;text-decoration:underline}
