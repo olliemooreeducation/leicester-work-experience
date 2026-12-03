@@ -14,7 +14,7 @@
 
   var top = document.createElement('header');
   top.className = 'top';
-  top.innerHTML = '<div class="in"><a href="index.html" aria-label="All resources"><img class="logo" src="assets/techfirst-colour2.png" alt="TechFirst. Funded by UK Government"></a>' +
+  top.innerHTML = '<div class="in"><a href="index.html" aria-label="All resources"><img class="logo" src="assets/techfirst-white.png" alt="TechFirst. Funded by UK Government"></a>' +
     '<nav aria-label="Pages">' + NAV.map(function (n) {
       return '<a class="pill' + (n[2] === page ? ' on' : '') + '" href="' + n[0] + '">' + n[1] + '</a>';
     }).join('') + '</nav></div>';

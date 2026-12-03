@@ -1,10 +1,11 @@
 /* TechFirst · Leicester Work Experience Week — shared styles
    Brand: deep purple #4E259E, bright purple #7147DC, teal #0C6382, cyan #5ED1DD, ice #9EEEF2
+   Dark backgrounds use dark purple #2B1260, never black, with white logos.
    Neutrals: #F5F6F8 bg, #E5E5E5 lines, #64666D secondary text, #18191C text. Roboto, Arial fallback. */
 :root{
   --p:#4E259E;--p2:#7147DC;--t:#0C6382;--c:#5ED1DD;--ice:#9EEEF2;
   --bg:#F5F6F8;--card:#FFFFFF;--ink:#18191C;--sub:#64666D;--line:#E5E5E5;
-  --soft:#EFEAFB;--tsoft:#E3F5F8;
+  --pd:#2B1260;--soft:#EFEAFB;--tsoft:#E3F5F8;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
