@@ -1,3 +1,10 @@
+/* Pitch template links. Paste Canva TEMPLATE links here (Share > See all > Template link),
+   never the edit link, or students will edit the master copy. Empty = "coming soon" message. */
+window.TF_TEMPLATES = {
+  l2: '',
+  l3: ''
+};
+
 /* Shared header, footer and helpers for every page.
    Each page sets <body data-page="..."> so the right nav item is highlighted. */
 (function () {
@@ -54,6 +61,15 @@ window.TF = {
     }
   },
   /* L2 / L3 switch: any .seg[data-level] toggles class lvl-l3 on <body>, remembered per device */
+  /* Fills any [data-template="l2|l3"] element: a link button if the URL is set, otherwise a holding message */
+  templates: function () {
+    document.querySelectorAll('[data-template]').forEach(function (el) {
+      var url = (window.TF_TEMPLATES || {})[el.dataset.template];
+      el.innerHTML = url
+        ? '<a class="btn" href="' + TF.esc(url) + '" target="_blank" rel="noopener">' + TF.esc(el.dataset.label || 'Open the template') + ' ↗</a>'
+        : '<span class="tag grey">Link coming soon. Ask your teacher.</span>';
+    });
+  },
   levels: function () {
     var segs = document.querySelectorAll('.seg[data-level]');
     var lvl = TF.load('tf-level', 'l2');
@@ -72,3 +88,5 @@ window.TF = {
     apply();
   }
 };
+
+TF.templates();
