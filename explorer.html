@@ -85,6 +85,8 @@ h2{font-size:24px;line-height:1.2;margin:0 0 8px;color:var(--head)}
 .opp .slot{flex:none;width:40px;height:40px;border-radius:50%;border:3px dashed var(--line);transition:background .2s,border-color .2s}
 .opp[aria-pressed=true]{border-color:var(--p2);background:var(--soft)}
 .opp[aria-pressed=true] .slot{background:var(--c);border:3px solid var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.opp .slot.v{background:transparent;border:3px dashed var(--line);box-shadow:none}
+.opp .slot.v.on{background:var(--c);border:3px solid var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
 .opp:disabled{opacity:.55;cursor:not-allowed}
 .btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:14px 22px;min-height:48px;font-weight:700}
 .btn:hover{background:var(--p2)}
@@ -303,7 +305,7 @@ function viewBudget(){
     <div class="grp">${d.opps.map((t,j) => { const n = b.cur.filter(x => x === j).length;
       return `<div class="vrow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0 0 10px">
       <button class="opp" style="margin:0;flex:1 1 300px;${n ? 'opacity:1' : ''}" data-vote="${j}" aria-pressed="${n>0}" ${left===0 ? 'disabled' : ''} aria-label="Add a vote: ${esc(t)}">
-        <span style="display:flex;gap:4px;flex:none;width:72px">${[0,1].map(k => `<span class="slot" style="width:32px;height:32px;${k<n ? 'background:var(--c);border:3px solid var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)' : ''}"></span>`).join('')}</span>
+        <span style="display:flex;gap:4px;flex:none;width:72px">${[0,1].map(k => `<span class="slot v${k<n ? ' on' : ''}" style="width:32px;height:32px"></span>`).join('')}</span>
         <span>${t}</span></button>
       ${n ? `<button class="btn ghost" style="flex:0 0 auto;padding:10px 16px;min-height:44px" data-unvote="${j}">− Take back</button>` : ''}</div>`; }).join('')}</div>
     <div class="row"><button class="btn" data-lock ${left ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''}>Lock in my votes</button></div>`;
