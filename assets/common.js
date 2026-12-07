@@ -7,6 +7,7 @@
     ['createai.html', 'CreateAI', 'createai'],
     ['copilot.html', 'Copilot', 'copilot'],
     ['slide-helper.html', 'Slide helper', 'helper'],
+    ['brand-kits.html', 'Brand kits', 'brand'],
     ['risk-check.html', 'Risk Check', 'risk'],
     ['checklist.html', 'Checklist', 'checklist']
   ];

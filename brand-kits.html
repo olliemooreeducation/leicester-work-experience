@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand kits · TechFirst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Lato:wght@400;700;900&family=Josefin+Sans:wght@400;600;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.jump a{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;text-decoration:none;color:var(--p)}
+.how{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 26px}
+.how h2{margin-top:0}
+.how ol{margin:0;padding-left:22px}.how li{margin-bottom:6px}
+.greys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.greys span{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-size:14px;font-weight:700;background:#fff}
+.greys i{width:26px;height:26px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.kit{border-radius:22px;overflow:hidden;border:2px solid var(--line);background:var(--card);margin:0 0 30px;scroll-margin-top:90px}
+.kit .head{padding:26px 26px 22px;color:#fff;position:relative;overflow:hidden}
+.kit .head h2{color:inherit;margin:0 0 4px;font-size:clamp(26px,4vw,36px);position:relative}
+.kit .head p{margin:0;max-width:60ch;position:relative;opacity:.92}
+.kit .head svg{position:absolute;right:0;top:0;height:100%;width:auto;opacity:.9}
+.kit .body{padding:22px 26px 26px;display:grid;gap:22px}
+.kit h3{margin:0 0 10px;color:var(--ink)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.chip{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-align:left;padding:0;display:flex;flex-direction:column}
+.chip .c{height:74px}
+.chip .t{padding:8px 12px 10px;font-size:14px;line-height:1.35}
+.chip .t b{display:block;font-size:15px;color:var(--ink)}
+.chip .t code{font:700 15px/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.chip .t small{display:block;color:var(--sub)}
+.chip:hover{border-color:var(--c)}
+.chip.ok{border-color:#2e9e5b}
+.map{width:100%;border-collapse:collapse;font-size:15px}
+.map th,.map td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.map th{font-size:13px;color:var(--sub);font-weight:700}
+.dot{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.type .card .big{font-size:34px;line-height:1.1;margin:4px 0 6px;color:var(--ink)}
+.motif{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:center}
+.motif ul{margin:0;padding-left:20px}.motif li{margin-bottom:4px}
+.motif svg{width:100%;height:auto;border-radius:14px;border:2px solid var(--line)}
+.donts{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--sub)}
+@media(max-width:700px){.motif{grid-template-columns:1fr}.motif svg{max-width:260px}}
+</style>
+</head>
+<body data-page="brand">
+<main>
+  <p class="kicker">Tuesday and Wednesday</p>
+  <h1>Brand kits</h1>
+  <p class="lead">Your pitch template is plain grey on purpose. Make it look like it came from the company you're pitching to, using their colours, font and shapes.</p>
+  <p class="note"><strong>These aren't official brand guidelines.</strong> We picked the colours and fonts from each company's public website, so treat them as a close match. <strong>Don't copy or redraw their logos.</strong> A logo belongs to the company, and your slides will look right without one.</p>
+
+  <nav class="jump" aria-label="Companies">
+    <a href="#how">How to re-colour</a>
+    <a href="#galliford">Galliford Try</a>
+    <a href="#verdemobil">Verdemobil Biogaz</a>
+    <a href="#welcomm">Welcomm</a>
+  </nav>
+
+  <section class="how" id="how">
+    <h2>Re-colour the whole deck in about 2 minutes</h2>
+    <ol>
+      <li>Open your team's copy of the template in Canva.</li>
+      <li>Click any shape that is the <strong>darkest grey</strong>. Click the colour square in the top toolbar.</li>
+      <li>Type your company's hex code (for example <code>#265F1C</code>) into the colour box, then click <strong>Change all</strong>. Every shape in that grey changes on every slide.</li>
+      <li>Do the same for the <strong>mid grey</strong> and the <strong>light grey</strong>, using the table in your company's kit.</li>
+      <li>Fonts: click a heading, open the font list and pick the heading font from your kit. Do the same on each slide.</li>
+      <li>If any text is still grey afterwards, select it and change its colour by hand.</li>
+    </ol>
+    <div class="greys" aria-label="The greys used in the template">
+      <span><i style="background:#2B2B2B"></i>Dark #2B2B2B</span>
+      <span><i style="background:#5C5C5C"></i>Mid #5C5C5C</span>
+      <span><i style="background:#8C8C8C"></i>Light #8C8C8C</span>
+      <span><i style="background:#F2F2F2"></i>Background #F2F2F2</span>
+    </div>
+  </section>
+
+  <!-- Galliford Try -->
+  <section class="kit" id="galliford">
+    <div class="head" style="background:#3C3C3C">
+      <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M60 150 C 120 40, 220 10, 300 30" fill="none" stroke="#FF0033" stroke-width="14" stroke-linecap="round"/></svg>
+      <h2 style="font-family:Lato,Arial,sans-serif;font-weight:900">Galliford Try</h2>
+      <p style="font-family:Lato,Arial,sans-serif">Construction and infrastructure. Their look is confident and clean: lots of white and charcoal, with one strong red.</p>
+    </div>
+    <div class="body">
+      <div>
+        <h3>Colours <small style="font-weight:400;color:var(--sub)">· tap a colour to copy its code</small></h3>
+        <div class="sw">
+          <button class="chip" data-hex="#FF0033"><span class="c" style="background:#FF0033"></span><span class="t"><b>Galliford red</b><code>#FF0033</code><small>Accents, key words, one shape per slide</small></span></button>
+          <button class="chip" data-hex="#3C3C3C"><span class="c" style="background:#3C3C3C"></span><span class="t"><b>Charcoal</b><code>#3C3C3C</code><small>Headings, big panels</small></span></button>
+          <button class="chip" data-hex="#6E6E6E"><span class="c" style="background:#6E6E6E"></span><span class="t"><b>Mid grey</b><code>#6E6E6E</code><small>Body text</small></span></button>
+          <button class="chip" data-hex="#F4F4F4"><span class="c" style="background:#F4F4F4"></span><span class="t"><b>Light grey</b><code>#F4F4F4</code><small>Backgrounds</small></span></button>
+          <button class="chip" data-hex="#FFFFFF"><span class="c" style="background:#FFFFFF"></span><span class="t"><b>White</b><code>#FFFFFF</code><small>Text on dark panels</small></span></button>
+        </div>
+      </div>
+      <div>
+        <h3>Swap the template greys</h3>
+        <table class="map"><thead><tr><th>Template grey</th><th>Change all to</th></tr></thead><tbody>
+          <tr><td><span class="dot" style="background:#2B2B2B"></span>Dark #2B2B2B</td><td><span class="dot" style="background:#3C3C3C"></span>Charcoal #3C3C3C</td></tr>
+          <tr><td><span class="dot" style="background:#5C5C5C"></span>Mid #5C5C5C</td><td><span class="dot" style="background:#FF0033"></span>Galliford red #FF0033</td></tr>
+          <tr><td><span class="dot" style="background:#8C8C8C"></span>Light #8C8C8C</td><td><span class="dot" style="background:#B5B5B5"></span>Soft grey #B5B5B5</td></tr>
+          <tr><td><span class="dot" style="background:#F2F2F2"></span>Background #F2F2F2</td><td><span class="dot" style="background:#FFFFFF"></span>White #FFFFFF</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3>Font</h3>
+        <div class="type">
+          <div class="card"><span class="tag grey">Headings and body</span><p class="big" style="font-family:Lato,Arial,sans-serif;font-weight:900">Lato</p><p>Use Lato Black for headings and Lato for everything else. It's in Canva's font list.</p></div>
+        </div>
+      </div>
+      <div class="motif">
+        <div>
+          <h3>Shapes and style</h3>
+          <ul>
+            <li>One sweeping red curve, used once per slide at most.</li>
+            <li>Photos of real sites: people in hard hats and hi-vis, buildings, roads.</li>
+            <li>Lots of white space. Keep it tidy and professional.</li>
+          </ul>
+        </div>
+        <svg viewBox="0 0 220 140" role="img" aria-label="Example: white slide with charcoal heading bar and one red curve"><rect width="220" height="140" fill="#fff"/><rect x="0" y="0" width="220" height="34" fill="#3C3C3C"/><rect x="14" y="13" width="80" height="8" rx="2" fill="#fff"/><rect x="14" y="52" width="110" height="7" rx="2" fill="#3C3C3C"/><rect x="14" y="66" width="90" height="5" rx="2" fill="#6E6E6E"/><rect x="14" y="76" width="96" height="5" rx="2" fill="#6E6E6E"/><path d="M120 140 C 150 90, 190 70, 220 66" fill="none" stroke="#FF0033" stroke-width="7" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verdemobil -->
+  <section class="kit" id="verdemobil">
+    <div class="head" style="background:#265F1C">
+      <svg viewBox="0 0 300 160" aria-hidden="true"><path d="M120 160 L210 0 L300 160 Z" fill="#94C11F" opacity=".55"/><path d="M200 160 L260 50 L300 120 L300 160 Z" fill="#94C11F" opacity=".8"/><path d="M60 0 L150 0 L105 80 Z" fill="#ffffff" opacity=".12"/></svg>
+      <h2 style="font-family:'Josefin Sans',Arial,sans-serif;font-weight:700">Verdemobil Biogaz</h2>
+      <p style="font-family:'Josefin Sans',Arial,sans-serif;font-size:18px">Biogas and renewable energy equipment. Their look is fresh and green, with sharp triangles and rounded buttons.</p>
+    </div>
+    <div class="body">
+      <div>
+        <h3>Colours <small style="font-weight:400;color:var(--sub)">· tap a colour to copy its code</small></h3>
+        <div class="sw">
+          <button class="chip" data-hex="#265F1C"><span class="c" style="background:#265F1C"></span><span class="t"><b>Forest green</b><code>#265F1C</code><small>Headings, big panels</small></span></button>
+          <button class="chip" data-hex="#94C11F"><span class="c" style="background:#94C11F"></span><span class="t"><b>Lime green</b><code>#94C11F</code><small>Buttons, labels, accents</small></span></button>
+          <button class="chip" data-hex="#C9DF8F"><span class="c" style="background:#C9DF8F"></span><span class="t"><b>Soft lime</b><code>#C9DF8F</code><small>Lines, light shapes</small></span></button>
+          <button class="chip" data-hex="#F2F7EA"><span class="c" style="background:#F2F7EA"></span><span class="t"><b>Pale green</b><code>#F2F7EA</code><small>Backgrounds</small></span></button>
+          <button class="chip" data-hex="#4A4A4A"><span class="c" style="background:#4A4A4A"></span><span class="t"><b>Dark grey</b><code>#4A4A4A</code><small>Body text</small></span></button>
+        </div>
+      </div>
+      <div>
+        <h3>Swap the template greys</h3>
+        <table class="map"><thead><tr><th>Template grey</th><th>Change all to</th></tr></thead><tbody>
+          <tr><td><span class="dot" style="background:#2B2B2B"></span>Dark #2B2B2B</td><td><span class="dot" style="background:#265F1C"></span>Forest green #265F1C</td></tr>
+          <tr><td><span class="dot" style="background:#5C5C5C"></span>Mid #5C5C5C</td><td><span class="dot" style="background:#94C11F"></span>Lime green #94C11F</td></tr>
+          <tr><td><span class="dot" style="background:#8C8C8C"></span>Light #8C8C8C</td><td><span class="dot" style="background:#C9DF8F"></span>Soft lime #C9DF8F</td></tr>
+          <tr><td><span class="dot" style="background:#F2F2F2"></span>Background #F2F2F2</td><td><span class="dot" style="background:#F2F7EA"></span>Pale green #F2F7EA</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3>Font</h3>
+        <div class="type">
+          <div class="card"><span class="tag grey">Headings and body</span><p class="big" style="font-family:'Josefin Sans',Arial,sans-serif;font-weight:700">Josefin Sans</p><p>A clean geometric font, close to the one on their website. Bold for headings, regular for body text.</p></div>
+        </div>
+      </div>
+      <div class="motif">
+        <div>
+          <h3>Shapes and style</h3>
+          <ul>
+            <li>Big, faded, overlapping triangles in the background (set them to about 20% transparency).</li>
+            <li>Pill-shaped labels with fully rounded ends.</li>
+            <li>Photos of plants, tanks, farms and green landscapes.</li>
+          </ul>
+        </div>
+        <svg viewBox="0 0 220 140" role="img" aria-label="Example: pale slide with faded green triangles and a lime pill label"><rect width="220" height="140" fill="#F2F7EA"/><path d="M90 140 L160 10 L230 140 Z" fill="#94C11F" opacity=".25"/><path d="M0 0 L80 0 L0 110 Z" fill="#265F1C" opacity=".12"/><rect x="14" y="40" width="100" height="10" rx="2" fill="#265F1C"/><rect x="14" y="60" width="80" height="5" rx="2" fill="#4A4A4A"/><rect x="14" y="70" width="86" height="5" rx="2" fill="#4A4A4A"/><rect x="14" y="90" width="64" height="20" rx="10" fill="#94C11F"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcomm -->
+  <section class="kit" id="welcomm">
+    <div class="head" style="background:#2B3585">
+      <svg viewBox="0 0 300 160" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" opacity=".85"><rect x="150" y="30" width="90" height="90"/><rect x="175" y="15" width="90" height="90"/><rect x="230" y="95" width="40" height="40"/></g></svg>
+      <h2 style="font-family:Poppins,Arial,sans-serif;font-weight:800">Welcomm</h2>
+      <p style="font-family:Roboto,Arial,sans-serif">Business phones, IT and smart safety. Their look is bold navy and bright sky blue, with thin white outline squares.</p>
+    </div>
+    <div class="body">
+      <div>
+        <h3>Colours <small style="font-weight:400;color:var(--sub)">· tap a colour to copy its code</small></h3>
+        <div class="sw">
+          <button class="chip" data-hex="#2B3585"><span class="c" style="background:#2B3585"></span><span class="t"><b>Welcomm navy</b><code>#2B3585</code><small>Headings, big panels</small></span></button>
+          <button class="chip" data-hex="#31B3E8"><span class="c" style="background:#31B3E8"></span><span class="t"><b>Sky blue</b><code>#31B3E8</code><small>Bars, labels, accents</small></span></button>
+          <button class="chip" data-hex="#9ED9F3"><span class="c" style="background:#9ED9F3"></span><span class="t"><b>Light blue</b><code>#9ED9F3</code><small>Lines, light shapes</small></span></button>
+          <button class="chip" data-hex="#F3F8FC"><span class="c" style="background:#F3F8FC"></span><span class="t"><b>Ice white</b><code>#F3F8FC</code><small>Backgrounds</small></span></button>
+          <button class="chip" data-hex="#333333"><span class="c" style="background:#333333"></span><span class="t"><b>Dark grey</b><code>#333333</code><small>Body text</small></span></button>
+        </div>
+      </div>
+      <div>
+        <h3>Swap the template greys</h3>
+        <table class="map"><thead><tr><th>Template grey</th><th>Change all to</th></tr></thead><tbody>
+          <tr><td><span class="dot" style="background:#2B2B2B"></span>Dark #2B2B2B</td><td><span class="dot" style="background:#2B3585"></span>Welcomm navy #2B3585</td></tr>
+          <tr><td><span class="dot" style="background:#5C5C5C"></span>Mid #5C5C5C</td><td><span class="dot" style="background:#31B3E8"></span>Sky blue #31B3E8</td></tr>
+          <tr><td><span class="dot" style="background:#8C8C8C"></span>Light #8C8C8C</td><td><span class="dot" style="background:#9ED9F3"></span>Light blue #9ED9F3</td></tr>
+          <tr><td><span class="dot" style="background:#F2F2F2"></span>Background #F2F2F2</td><td><span class="dot" style="background:#F3F8FC"></span>Ice white #F3F8FC</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3>Fonts</h3>
+        <div class="type">
+          <div class="card"><span class="tag grey">Headings</span><p class="big" style="font-family:Poppins,Arial,sans-serif;font-weight:800">Poppins</p><p>Extra bold and rounded, close to their logo lettering. Use it for headings only.</p></div>
+          <div class="card"><span class="tag grey">Body text</span><p class="big" style="font-family:Roboto,Arial,sans-serif">Roboto</p><p>Already in your template, so you don't need to change body text.</p></div>
+        </div>
+      </div>
+      <div class="motif">
+        <div>
+          <h3>Shapes and style</h3>
+          <ul>
+            <li>Thin white or sky-blue square outlines that overlap at an offset, like frames.</li>
+            <li>A sky-blue bar across the top or the side of the slide.</li>
+            <li>Photos of people at work using phones, laptops and headsets.</li>
+          </ul>
+        </div>
+        <svg viewBox="0 0 220 140" role="img" aria-label="Example: navy slide with sky blue bar and overlapping outline squares"><rect width="220" height="140" fill="#2B3585"/><rect x="0" y="0" width="220" height="14" fill="#31B3E8"/><rect x="14" y="36" width="96" height="10" rx="2" fill="#fff"/><rect x="14" y="56" width="80" height="5" rx="2" fill="#9ED9F3"/><rect x="14" y="66" width="86" height="5" rx="2" fill="#9ED9F3"/><g fill="none" stroke="#fff" stroke-width="2.5"><rect x="130" y="40" width="56" height="56"/><rect x="146" y="30" width="56" height="56"/><rect x="180" y="96" width="22" height="22" stroke="#31B3E8"/></g></svg>
+      </div>
+    </div>
+  </section>
+
+  <p class="donts"><strong>Quick rules:</strong> no more than three colours on a slide, keep text dark on light backgrounds (or white on dark), and check that a person at the back of the room could still read it.</p>
+</main>
+<script src="assets/common.js"></script>
+<script>
+document.querySelectorAll('.chip').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var hex = b.getAttribute('data-hex');
+    var done = function () { b.classList.add('ok'); var s = b.querySelector('small'); var old = s.textContent; s.textContent = 'Copied ' + hex; setTimeout(function () { b.classList.remove('ok'); s.textContent = old; }, 1400); };
+    try { navigator.clipboard.writeText(hex).then(done, done); } catch (e) { done(); }
+  });
+});
+</script>
+</body>
+</html>
