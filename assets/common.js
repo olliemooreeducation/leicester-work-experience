@@ -1,7 +1,7 @@
 /* Pitch template links. Paste Canva TEMPLATE links here (Share > See all > Template link),
    never the edit link, or students will edit the master copy. Empty = "coming soon" message. */
 window.TF_TEMPLATES = {
-  l2: '',
+  l2: 'https://canva.link/ttv2fivspurmly7',
   l3: ''
 };
 
