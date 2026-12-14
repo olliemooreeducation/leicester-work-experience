@@ -60,7 +60,7 @@ window.TF = {
       try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta);
     }
   },
-  /* L2 / L3 switch: any .seg[data-level] toggles class lvl-l3 on <body>, remembered per device */
+  /* L2 / L3 switch: any .seg[data-level] toggles class lvl-l3 on <body>, remembered per device. Default is Level 3 (Week 2); the key was renamed so laptops that chose Level 2 last week start on Level 3. */
   /* Fills any [data-template="l2|l3"] element: a link button if the URL is set, otherwise a holding message */
   templates: function () {
     document.querySelectorAll('[data-template]').forEach(function (el) {
@@ -72,7 +72,7 @@ window.TF = {
   },
   levels: function () {
     var segs = document.querySelectorAll('.seg[data-level]');
-    var lvl = TF.load('tf-level', 'l2');
+    var lvl = TF.load('tf-level-l3week', 'l3');
     function apply() {
       document.body.classList.toggle('lvl-l3', lvl === 'l3');
       segs.forEach(function (s) {
@@ -82,7 +82,7 @@ window.TF = {
     segs.forEach(function (s) {
       s.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
-        lvl = b.dataset.l; TF.save('tf-level', lvl); apply();
+        lvl = b.dataset.l; TF.save('tf-level-l3week', lvl); apply();
       });
     });
     apply();
